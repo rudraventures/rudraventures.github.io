@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-view="en">
+<html lang="hi" data-view="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -75,6 +75,28 @@
   @media (max-width:560px){.enq-row{grid-template-columns:1fr}}
   /* Devanagari has no true italic (Core §9.4): never slant Hindi text */
   [data-lang-block="hi"],[data-lang-block="hi"] *,[lang="hi"],[lang="hi"] *{font-style:normal!important}
+  /* final (01/12/2026): quick actions, section links, expandable groups */
+  .quick{margin-top:18px}
+  .seal .quick{margin:0 0 18px}
+  .quick .q-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .quick .q-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-weight:600}
+  .quick .q-btn.q-main{background:var(--gold);color:var(--field)}
+  .quick .q-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .quick .q-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-size:.95rem}
+  .quick a:focus-visible,.all-toggle button:focus-visible,details.grp summary:focus-visible,.p-chips a:focus-visible{outline:2px solid var(--field);outline-offset:2px}
+  .quick a:focus-visible{outline-color:#FFFFFF}
+  h2[id]{scroll-margin-top:16px}
+  details.grp{border:0;border-bottom:1px solid #e6d7a8;padding:0}
+  details.grp>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary::before{content:"+";flex:none;width:1.4em;text-align:center;font-weight:600;color:var(--field)}
+  details.grp[open]>summary::before{content:"\2212"}
+  details.grp>summary h3{display:inline;margin:0;font-size:1.02rem}
+  details.grp>ul{margin-top:2px}
+  .all-toggle{margin:2px 0 4px;text-align:right}
+  .all-toggle button{font:inherit;font-size:.9rem;min-height:44px;padding:6px 12px;background:transparent;border:1px solid #cdbb88;color:var(--field);cursor:pointer}
+  .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .p-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #e6d7a8;text-decoration:none}
 </style>
 <title>Rudra Realty Group | A Unit of Rudra Ventures Group</title>
 <meta name="description" content="Rudra Realty Group — Strategic Realty Consultancy (NIC 68200), a unit of Rudra Ventures Group, UDYAM-MP-13-0065948. Junnardeo, Chhindwara, Madhya Pradesh.">
@@ -98,17 +120,25 @@
   <p class="l3">Strategic Realty Consultancy · NIC <span class="num">68200</span></p>
   <p class="tag" data-lang-block="en" lang="en">Building Value. Creating Legacies.</p>
   <p class="tag" data-lang-block="hi" lang="hi">विश्वास में भूमि, श्रेष्ठता में परामर्श</p>
+  <nav class="quick" data-lang-block="en" lang="en" aria-label="Quick actions">
+    <div class="q-row"><a class="q-btn q-main" href="tel:+919665612595">Call</a><a class="q-btn" href="https://wa.me/919665612595?text=Hello%2C%20I%20would%20like%20to%20speak%20about%20land%20consultation%20%28Rudra%20Realty%20Group%29." rel="noopener">WhatsApp</a><a class="q-btn" href="#enquiry">Send an enquiry ↓</a></div>
+    <div class="q-chips"><a href="#how-to-begin">How to begin</a><a href="#records-to-check">Records to check</a><a href="#confirmations">Confirmations</a><a href="#common-questions">Common questions</a></div>
+  </nav>
+  <nav class="quick" data-lang-block="hi" lang="hi" aria-label="त्वरित सम्पर्क">
+    <div class="q-row"><a class="q-btn q-main" href="tel:+919665612595">दूरभाष करें</a><a class="q-btn" href="https://wa.me/919665612595?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AD%E0%A5%82%E0%A4%AE%E0%A4%BF-%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%28Rudra%20Realty%20Group%29%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4" rel="noopener">WhatsApp</a><a class="q-btn" href="#enquiry-hi">पूछताछ भेजें ↓</a></div>
+    <div class="q-chips"><a href="#how-to-begin-hi">आरम्भ कैसे करें</a><a href="#records-to-check-hi">अभिलेख-जाँच</a><a href="#confirmations-hi">पुष्टि</a><a href="#common-questions-hi">सामान्य प्रश्न</a></div>
+  </nav>
 </section>
 
 <main>
 
 <section data-lang-block="en" lang="en">
-  <h2>How we work</h2>
+  <h2 id="how-we-work">How we work</h2>
   <p>Rudra Realty Group is a strategic realty consultancy. We work on a Documentation-First basis: the records of a property are examined before any decision is taken on it.</p>
   <p>Our principle is simple — <em>title first, transfer second</em>. We take the transfer of a piece of land forward only when, following our set stages, its available records have been examined and verified with official sources, and no ambiguity, discrepancy or unresolved question remains within the scope of that examination.</p>
   <p>In the Sanatan tradition, land is revered as a mother — “The Earth is my mother, and I am her son,” says the Atharvaveda. We therefore do not speak of selling land, or of striking a deal over it. We speak of its transfer: from the landowner to the prospective owner.</p>
 
-  <h2>Where we can help</h2>
+  <h2 id="where-we-can-help">Where we can help</h2>
   <ul>
     <li>Examination of land records — Khasra, Khatauni (B-1), Naksha — and of the title chain</li>
     <li>Revenue processes, including mutation and diversion</li>
@@ -116,53 +146,61 @@
   </ul>
   <p>Our advice is documentary, not a legal opinion, and it does not guarantee title. Where a legal opinion is needed, we say so, and it should be obtained from an advocate.</p>
 
-  <h2>Who you are</h2>
+  <h2 id="who-you-are">Who you are</h2>
+  <p class="all-toggle"><button type="button" data-open="Open all" data-close="Close all">Open all</button></p>
 
-  <h3>Land owner</h3>
+  <details class="grp"><summary><h3>Land owner</h3></summary>
   <ul>
-    <li>Before a Mandate, your name, the area of the land and the co-holders' entries are matched on the MP Bhulekh portal.</li>
+    <li>Before a Mandate, your name, the area of the land and the co-holders' entries are matched on the MP Bhulekh portal, from details you give us in person.</li>
     <li>Your contact details are not passed directly to a prospective owner.</li>
     <li>If the land has already been shown to others, a Mandate is still possible; earlier contacts are recorded and settled in writing at the start.</li>
   </ul>
+  </details>
 
-  <h3>Prospective owner</h3>
+  <details class="grp"><summary><h3>Prospective owner</h3></summary>
   <ul>
     <li>Before land is placed before you, an initial match of its ownership entries is made; the detailed examination of records follows your consent. You are told clearly what has been examined and what remains.</li>
     <li>Records are checked against the MP Bhulekh portal and the issuing office.</li>
     <li>See “Records to check” below for your situation.</li>
   </ul>
+  </details>
 
-  <h3>Investor</h3>
+  <details class="grp"><summary><h3>Investor</h3></summary>
   <ul>
     <li>The documentary position is examined before any decision.</li>
     <li>Where a holding has several Khasra numbers, each is examined separately.</li>
   </ul>
+  </details>
 
-  <h3>Owner living away or abroad</h3>
+  <details class="grp"><summary><h3>Owner living away or abroad</h3></summary>
   <ul>
     <li>For acquiring land in India — examination of records and guidance; the early stages can begin without your travelling.</li>
     <li>For the transfer of your land — preparation of records and verification of ownership.</li>
     <li>Guidance on revenue steps, from a distance.</li>
     <li>A confirmation about money or a signature is taken only in person or by registered post.</li>
   </ul>
+  </details>
 
-  <h3>Revenue and succession</h3>
+  <details class="grp"><summary><h3>Revenue and succession</h3></summary>
   <ul>
     <li>Guidance on mutation, partition and succession.</li>
     <li>Correct record wording for heirs and co-holders.</li>
     <li>Clear information on the steps at the tehsil and the revenue court.</li>
   </ul>
+  </details>
 
-  <h3>Land caught in a dispute</h3>
+  <details class="grp"><summary><h3>Land caught in a dispute</h3></summary>
   <ul>
     <li>Ambiguity or a dispute can surface even after a transfer — this is not unusual.</li>
     <li>The first step is an impartial review of the actual documentary position, including past transfers.</li>
     <li>This review is not an offer or a legal opinion; it is meant to show the proper next step.</li>
   </ul>
+  </details>
 
-  <h2>Records to check</h2>
+  <h2 id="records-to-check">Records to check</h2>
+  <p class="all-toggle"><button type="button" data-open="Open all" data-close="Close all">Open all</button></p>
 
-  <h3>Before acquiring land</h3>
+  <details class="grp"><summary><h3>Before acquiring land</h3></summary>
   <ul>
     <li>Current official copy of Khasra and Khatauni (B-1)</li>
     <li>Naksha, and a site check of the boundaries</li>
@@ -170,8 +208,9 @@
     <li>Encumbrance Certificate (EC) from the Sub-Registrar's office</li>
     <li>Mutation entry in the present owner's name</li>
   </ul>
+  </details>
 
-  <h3>Before transferring your land</h3>
+  <details class="grp"><summary><h3>Before transferring your land</h3></summary>
   <ul>
     <li>Up-to-date Khatauni in your own name</li>
     <li>Name and area matching in the revenue records</li>
@@ -179,41 +218,45 @@
     <li>No-objection from co-holders</li>
     <li>Evidence that the land is not mortgaged</li>
   </ul>
+  </details>
 
-  <h3>Revenue process</h3>
+  <details class="grp"><summary><h3>Revenue process</h3></summary>
   <ul>
     <li>Death certificate, in a succession matter</li>
     <li>Family tree</li>
     <li>Consent of co-holders, or a partition record</li>
     <li>Patwari halka report</li>
   </ul>
+  </details>
 
-  <h3>NA Conversion / Diversion</h3>
+  <details class="grp"><summary><h3>NA Conversion / Diversion</h3></summary>
   <ul>
     <li>Current land records of the parcel</li>
     <li>Application to the competent revenue officer</li>
     <li>Details of the intended change of use</li>
   </ul>
+  </details>
 
-  <h2>Records we rely on</h2>
+  <h2 id="records-we-rely-on">Records we rely on</h2>
   <p>For area and revenue details, the live record on the MP Bhulekh portal is our first reference, in preference to a handwritten or older copy; where needed, it is also checked with the tehsil record. Every copy given to us, such as an EC, a Khasra copy, an NA order or an NOC, is checked with the issuing office or a government portal before it is relied on.</p>
 
-  <h2>What we do not do</h2>
+  <h2 id="what-we-do-not-do">What we do not do</h2>
   <ul>
     <li>We do not pass the contact details of the owner and the prospective owner directly to each other.</li>
     <li>We do not market RERA-registered projects.</li>
     <li>We do not take forward a transfer whose records are unclear, however much it is pressed.</li>
     <li>We do not act on any information or proposal unless it is confirmed by the actual owner, or by a person lawfully authorised by the owner.</li>
+    <li>RRG makes no promise of profit, return or increase in land value.</li>
   </ul>
 
-  <h2>Confirmations</h2>
+  <h2 id="confirmations">Confirmations</h2>
   <p>Voices and writing styles can now be imitated easily. A confirmation about money or a signature is therefore taken only in person or by registered post, never by phone or WhatsApp alone.</p>
   <p>Payment is made only to the account stated in the Mandate. That account is confirmed only in person or by registered post; treat any message asking you to pay into a different account as invalid.</p>
 
-  <h2>Your documents</h2>
+  <h2 id="your-documents">Your documents</h2>
   <p>Before we take any document for our work, you receive a written notice explaining why it is needed, how it is kept and what rights you have over it. See also our <a href="../privacy/">privacy page</a>.</p>
 
-  <h2>How to begin</h2>
+  <h2 id="how-to-begin">How to begin</h2>
   <ol>
     <li>Call, message us on WhatsApp, or write. Tell us your situation in outline.</li>
     <li>We say whether the matter falls within our work, and what it would need. If it does not, we say that plainly.</li>
@@ -223,10 +266,11 @@
   </ol>
   <p>No fee figure is published here, because the work differs from one matter to another. The fee is stated in the Mandate before the work begins, not afterwards.</p>
 
-  <h2>Where we work</h2>
+  <h2 id="where-we-work">Where we work</h2>
   <p>Our work is centred on Junnardeo, district Chhindwara, Madhya Pradesh. A matter outside Madhya Pradesh is considered on its own facts.</p>
 
-  <h2>Common questions</h2>
+  <h2 id="common-questions">Common questions</h2>
+  <p class="all-toggle"><button type="button" data-open="Open all" data-close="Close all">Open all</button></p>
 
   <p class="faq-group">Mandate</p>
   <details>
@@ -272,11 +316,11 @@
     <p>A person who is not the owner must show lawful authority to speak for the owner — a written consent or a Power of Attorney. Without it, no information or proposal moves forward formally.</p>
   </details>
 
-  <h2>Working with us</h2>
+  <h2 id="working-with-us">Working with us</h2>
   <p>If you work in the field — bringing information about land, or as a local contact in your area — and wish to work with us, please write through the enquiry box below. Any information is acted on only after the actual owner confirms it in writing, and a person working with us does not represent Rudra Realty Group before any party.</p>
   <p>Every association begins with a written agreement, after a trial period of small, defined tasks; the terms are settled in each case. This is not an offer of employment.</p>
 
-  <h2>Send an enquiry</h2>
+  <h2 id="enquiry">Send an enquiry</h2>
   <div class="enq" data-head="Rudra Realty Group — Enquiry" data-labels="Situation|Name|Place|Details">
     <p>Choose your situation and write a line or two. The message is prepared on your own device and is sent only when you send it yourself on WhatsApp or by email.</p>
     <label>Your situation<select class="e-subj"><option>Before acquiring land — records check</option><option>Before transferring my land — records check</option><option>Investor — documentary position</option><option>Owner living away or abroad</option><option>Mutation / partition / succession</option><option>Land caught in a dispute</option><option>NA Conversion / Diversion</option><option>Working with us — field associate or local contact</option><option>Other</option></select></label>
@@ -288,17 +332,17 @@
     <p class="enq-warn">Replies are usually sent within two working days.</p>
   </div>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <p>Please call, message us on WhatsApp, or write to us.</p>
 </section>
 
 <section data-lang-block="hi" lang="hi">
-  <h2>कार्य-पद्धति</h2>
+  <h2 id="how-we-work-hi">कार्य-पद्धति</h2>
   <p>Rudra Realty Group एक Strategic Realty Consultancy है। हमारा कार्य Documentation-First आधार पर होता है — किसी सम्पत्ति पर कोई निर्णय लेने से पूर्व उसके अभिलेखों का परीक्षण किया जाता है।</p>
   <p>हमारा सिद्धांत सरल है — पहले अधिकार, फिर हस्तांतरण। हम किसी भूमि के हस्तांतरण में तभी आगे बढ़ते हैं, जब निर्धारित चरणों के अनुसार उसके उपलब्ध अभिलेखों का परीक्षण एवं शासकीय स्रोत से सत्यापन पूर्ण हो जाए, और परीक्षण की सीमा में कोई अस्पष्टता, विसंगति अथवा अनसुलझा प्रश्न शेष न रहे।</p>
   <p>सनातन परम्परा में भूमि को माता का स्थान प्राप्त है — “माता भूमिः पुत्रोऽहं पृथिव्याः” (अथर्ववेद)। अतः हम भूमि के विक्रय अथवा सौदे की बात नहीं करते; हम उसके हस्तांतरण की बात करते हैं — भू-स्वामी से भावी स्वामी तक।</p>
 
-  <h2>परामर्श के क्षेत्र</h2>
+  <h2 id="where-we-can-help-hi">परामर्श के क्षेत्र</h2>
   <ul>
     <li>भूमि-अभिलेखों का परीक्षण — खसरा, खतौनी (B-1), नक्शा — तथा Title Chain का परीक्षण</li>
     <li>राजस्व प्रक्रियाएँ, जिनमें नामांतरण एवं Diversion सम्मिलित हैं</li>
@@ -306,53 +350,61 @@
   </ul>
   <p>हमारा परामर्श अभिलेखीय है, विधिक अभिमत नहीं; यह स्वामित्व की प्रत्याभूति भी नहीं देता। जहाँ विधिक अभिमत आवश्यक हो, वहाँ हम यह स्पष्ट बताते हैं, और वह अधिवक्ता से लिया जाना चाहिए।</p>
 
-  <h2>आप कौन हैं</h2>
+  <h2 id="who-you-are-hi">आप कौन हैं</h2>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
 
-  <h3>भू-स्वामी</h3>
+  <details class="grp"><summary><h3>भू-स्वामी</h3></summary>
   <ul>
-    <li>Mandate से पूर्व, MP Bhulekh portal पर आपके नाम, भूमि के क्षेत्रफल एवं सह-खातेदारों की प्रविष्टियों का मिलान किया जाता है।</li>
+    <li>Mandate से पूर्व, आपके द्वारा प्रत्यक्ष भेंट पर दिए गए विवरण से, MP Bhulekh portal पर आपके नाम, भूमि के क्षेत्रफल एवं सह-खातेदारों की प्रविष्टियों का मिलान किया जाता है।</li>
     <li>आपका सम्पर्क-विवरण भावी स्वामी को सीधे नहीं दिया जाता।</li>
     <li>यदि भूमि पहले से अन्य लोगों को दिखाई जा चुकी है, तब भी Mandate सम्भव है; पूर्व-सम्पर्क आरम्भ में ही लिखित रूप में अंकित एवं निर्धारित कर लिए जाते हैं।</li>
   </ul>
+  </details>
 
-  <h3>भावी स्वामी</h3>
+  <details class="grp"><summary><h3>भावी स्वामी</h3></summary>
   <ul>
     <li>भूमि आपके समक्ष प्रस्तुत करने से पूर्व स्वामित्व की प्रविष्टियों का प्रारम्भिक मिलान किया जाता है; विस्तृत अभिलेख-परीक्षण आपकी सहमति के पश्चात् होता है। क्या परीक्षित हो चुका है और क्या शेष है, यह आपको स्पष्ट बताया जाता है।</li>
     <li>अभिलेखों का मिलान MP Bhulekh portal एवं जारीकर्ता कार्यालय से किया जाता है।</li>
     <li>अपनी स्थिति हेतु नीचे “अभिलेख-जाँच” देखें।</li>
   </ul>
+  </details>
 
-  <h3>Investor</h3>
+  <details class="grp"><summary><h3>Investor</h3></summary>
   <ul>
     <li>किसी भी निर्णय से पूर्व अभिलेखीय स्थिति का परीक्षण।</li>
     <li>जहाँ भूमि में अनेक खसरे हों, वहाँ प्रत्येक का पृथक् परीक्षण।</li>
   </ul>
+  </details>
 
-  <h3>दूरस्थ अथवा विदेश में रहने वाले स्वामी</h3>
+  <details class="grp"><summary><h3>दूरस्थ अथवा विदेश में रहने वाले स्वामी</h3></summary>
   <ul>
     <li>भारत में भूमि प्राप्त करने हेतु — अभिलेख-परीक्षण एवं मार्गदर्शन; प्रारम्भिक चरण आपके आए बिना भी आरम्भ हो सकते हैं।</li>
     <li>अपनी भूमि के हस्तांतरण हेतु — अभिलेखों की पूर्व-तैयारी एवं स्वामित्व-सत्यापन।</li>
     <li>राजस्व-सम्बंधी चरणों में दूरस्थ मार्गदर्शन।</li>
     <li>धन अथवा हस्ताक्षर सम्बंधी पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से।</li>
   </ul>
+  </details>
 
-  <h3>राजस्व एवं उत्तराधिकार</h3>
+  <details class="grp"><summary><h3>राजस्व एवं उत्तराधिकार</h3></summary>
   <ul>
     <li>नामांतरण, बँटवारा एवं उत्तराधिकार की प्रक्रिया में मार्गदर्शन।</li>
     <li>उत्तराधिकारियों एवं सह-खातेदारों हेतु शुद्ध अभिलेखीय भाषा।</li>
     <li>तहसील एवं राजस्व न्यायालय के चरणों की स्पष्ट जानकारी।</li>
   </ul>
+  </details>
 
-  <h3>विवाद में फँसी भूमि</h3>
+  <details class="grp"><summary><h3>विवाद में फँसी भूमि</h3></summary>
   <ul>
     <li>हस्तांतरण के उपरांत भी अस्पष्टता अथवा विवाद सामने आ सकता है — यह असामान्य नहीं।</li>
     <li>पहला चरण है वास्तविक अभिलेखीय स्थिति की निष्पक्ष समीक्षा, पूर्व हस्तांतरणों सहित।</li>
     <li>यह समीक्षा कोई प्रस्ताव अथवा विधिक अभिमत नहीं; इसका उद्देश्य उचित अगला चरण दिखाना है।</li>
   </ul>
+  </details>
 
-  <h2>अभिलेख-जाँच</h2>
+  <h2 id="records-to-check-hi">अभिलेख-जाँच</h2>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
 
-  <h3>भूमि प्राप्त करने से पूर्व</h3>
+  <details class="grp"><summary><h3>भूमि प्राप्त करने से पूर्व</h3></summary>
   <ul>
     <li>खसरा एवं खतौनी (B-1) की नवीनतम शासकीय प्रति</li>
     <li>नक्शा, तथा स्थल पर सीमाओं का मिलान</li>
@@ -360,8 +412,9 @@
     <li>उप-पंजीयक कार्यालय से भार-मुक्ति प्रमाण-पत्र (EC)</li>
     <li>वर्तमान भू-स्वामी के नाम नामांतरण की प्रविष्टि</li>
   </ul>
+  </details>
 
-  <h3>अपनी भूमि के हस्तांतरण से पूर्व</h3>
+  <details class="grp"><summary><h3>अपनी भूमि के हस्तांतरण से पूर्व</h3></summary>
   <ul>
     <li>स्वयं के नाम की अद्यतन खतौनी</li>
     <li>राजस्व अभिलेख में नाम एवं रकबा का मिलान</li>
@@ -369,41 +422,45 @@
     <li>सह-खातेदारों का अनापत्ति-पत्र</li>
     <li>भूमि बंधक-मुक्त होने का साक्ष्य</li>
   </ul>
+  </details>
 
-  <h3>राजस्व प्रक्रिया</h3>
+  <details class="grp"><summary><h3>राजस्व प्रक्रिया</h3></summary>
   <ul>
     <li>मृत्यु प्रमाण-पत्र, उत्तराधिकार के प्रकरण में</li>
     <li>वंशावली</li>
     <li>सह-खातेदारों की सहमति अथवा बँटवारे का अभिलेख</li>
     <li>पटवारी हल्का प्रतिवेदन</li>
   </ul>
+  </details>
 
-  <h3>NA Conversion / Diversion</h3>
+  <details class="grp"><summary><h3>NA Conversion / Diversion</h3></summary>
   <ul>
     <li>भूखंड के वर्तमान भू-अभिलेख</li>
     <li>सक्षम राजस्व अधिकारी को आवेदन</li>
     <li>प्रस्तावित भू-उपयोग परिवर्तन का विवरण</li>
   </ul>
+  </details>
 
-  <h2>अभिलेखों का आधार</h2>
+  <h2 id="records-we-rely-on-hi">अभिलेखों का आधार</h2>
   <p>क्षेत्रफल एवं राजस्व विवरण में MP Bhulekh portal का live अभिलेख प्रथम संदर्भ माना जाता है — हस्तलिखित अथवा पुरानी प्रति की अपेक्षा; आवश्यकता होने पर तहसील अभिलेख से भी मिलान किया जाता है। हमें दी गई प्रत्येक प्रति — जैसे EC, खसरा की प्रतिलिपि, NA आदेश अथवा NOC — जारीकर्ता कार्यालय अथवा शासकीय portal से मिलान के उपरांत ही आधार बनती है।</p>
 
-  <h2>हम क्या नहीं करते</h2>
+  <h2 id="what-we-do-not-do-hi">हम क्या नहीं करते</h2>
   <ul>
     <li>हम भू-स्वामी एवं भावी स्वामी का सम्पर्क-विवरण सीधे एक-दूसरे को नहीं देते।</li>
     <li>हम RERA-registered projects का विपणन नहीं करते।</li>
     <li>हम अस्पष्ट अभिलेखों वाले किसी हस्तांतरण को आगे नहीं बढ़ाते, चाहे कितना भी आग्रह हो।</li>
     <li>हम किसी भी सूचना अथवा प्रस्ताव पर तब तक कार्य नहीं करते, जब तक वह वास्तविक स्वामी से अथवा उनके द्वारा वैध रूप से प्राधिकृत व्यक्ति से पुष्ट न हो।</li>
+    <li>RRG किसी भूमि से लाभ, प्रतिफल अथवा मूल्य-वृद्धि का वचन नहीं देता।</li>
   </ul>
 
-  <h2>पुष्टि</h2>
+  <h2 id="confirmations-hi">पुष्टि</h2>
   <p>आज स्वर एवं लेखन-शैली का अनुकरण सरलता से सम्भव है। अतः धन अथवा हस्ताक्षर सम्बंधी कोई भी पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से ली जाती है — केवल दूरभाष अथवा WhatsApp पर कभी नहीं।</p>
   <p>भुगतान केवल Mandate में अंकित खाते में होता है। उस खाते की पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से होती है; किसी अन्य खाते में भुगतान का आग्रह करने वाले प्रत्येक सन्देश को अमान्य समझें।</p>
 
-  <h2>आपके अभिलेख</h2>
+  <h2 id="your-documents-hi">आपके अभिलेख</h2>
   <p>कार्य हेतु कोई भी अभिलेख लेने से पूर्व आपको एक लिखित सूचना दी जाती है, जिसमें बताया जाता है कि वह क्यों आवश्यक है, कैसे रखा जाता है, और उस पर आपके क्या अधिकार हैं। <a href="../privacy/">गोपनीयता पृष्ठ</a> भी देखें।</p>
 
-  <h2>आरम्भ कैसे करें</h2>
+  <h2 id="how-to-begin-hi">आरम्भ कैसे करें</h2>
   <ol>
     <li>दूरभाष, WhatsApp अथवा email से सम्पर्क करें। अपनी स्थिति संक्षेप में बताएँ।</li>
     <li>हम बताते हैं कि विषय हमारे कार्यक्षेत्र का है अथवा नहीं, और उसमें क्या आवश्यक होगा। यदि नहीं है, तो यह स्पष्ट कह देते हैं।</li>
@@ -413,10 +470,11 @@
   </ol>
   <p>शुल्क की कोई राशि यहाँ प्रकाशित नहीं की जाती, क्योंकि प्रत्येक प्रकरण भिन्न होता है। शुल्क कार्य आरम्भ होने से पूर्व Mandate में लिखा जाता है, पश्चात् नहीं।</p>
 
-  <h2>कार्य-क्षेत्र</h2>
+  <h2 id="where-we-work-hi">कार्य-क्षेत्र</h2>
   <p>हमारा कार्य जुन्नारदेव, जिला छिंदवाड़ा, मध्यप्रदेश केंद्रित है। मध्यप्रदेश के बाहर का प्रकरण उसकी अपनी परिस्थिति के अनुसार देखा जाता है।</p>
 
-  <h2>सामान्य प्रश्न</h2>
+  <h2 id="common-questions-hi">सामान्य प्रश्न</h2>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
 
   <p class="faq-group">Mandate</p>
   <details>
@@ -462,11 +520,11 @@
     <p>जो व्यक्ति स्वयं स्वामी नहीं है, उसे स्वामी की ओर से बात करने का वैध प्राधिकार दिखाना होगा — लिखित सहमति अथवा Power of Attorney। इसके बिना कोई सूचना अथवा प्रस्ताव औपचारिक रूप से आगे नहीं बढ़ता।</p>
   </details>
 
-  <h2>हमारे साथ कार्य</h2>
+  <h2 id="working-with-us-hi">हमारे साथ कार्य</h2>
   <p>यदि आप क्षेत्र में कार्य करते हैं — भूमि की सूचना लाते हैं, अथवा अपने क्षेत्र में स्थानीय सम्पर्क हैं — और हमारे साथ कार्य करना चाहते हैं, तो नीचे पूछताछ-खंड से लिखें। कोई भी सूचना वास्तविक भू-स्वामी की लिखित पुष्टि के पश्चात् ही आगे बढ़ती है, और हमारे साथ कार्य करने वाला व्यक्ति किसी भी पक्ष के समक्ष Rudra Realty Group का प्रतिनिधित्व नहीं करता।</p>
   <p>प्रत्येक सम्बंध छोटे एवं निर्धारित कार्यों की परीक्षण-अवधि के पश्चात्, लिखित अनुबंध से ही आरम्भ होता है; निबंधन प्रत्येक प्रकरण में पृथक् निर्धारित होते हैं। यह नियोजन का प्रस्ताव नहीं है।</p>
 
-  <h2>पूछताछ भेजें</h2>
+  <h2 id="enquiry-hi">पूछताछ भेजें</h2>
   <div class="enq" data-head="Rudra Realty Group — पूछताछ" data-labels="स्थिति|नाम|स्थान|विवरण">
     <p>अपनी स्थिति चुनें और एक-दो पंक्तियाँ लिखें। सन्देश आपके अपने उपकरण पर तैयार होता है, और तभी जाता है जब आप स्वयं उसे WhatsApp अथवा email से भेजते हैं।</p>
     <label>आपकी स्थिति<select class="e-subj"><option>भूमि प्राप्त करने से पूर्व — अभिलेख-परीक्षण</option><option>अपनी भूमि के हस्तांतरण से पूर्व — अभिलेख-परीक्षण</option><option>Investor — अभिलेखीय स्थिति</option><option>दूरस्थ अथवा विदेश में रहने वाले स्वामी</option><option>नामांतरण / बँटवारा / उत्तराधिकार</option><option>विवाद में फँसी भूमि</option><option>NA Conversion / Diversion</option><option>हमारे साथ कार्य — क्षेत्रीय सहयोगी अथवा स्थानीय सम्पर्क</option><option>अन्य</option></select></label>
@@ -478,7 +536,7 @@
     <p class="enq-warn">उत्तर सामान्यतः दो कार्य-दिवसों के भीतर दिया जाता है।</p>
   </div>
 
-  <h2>सम्पर्क</h2>
+  <h2 id="contact-hi">सम्पर्क</h2>
   <p>कृपया दूरभाष, WhatsApp अथवा email से सम्पर्क करें।</p>
 </section>
 
@@ -517,7 +575,7 @@
 </footer>
 <script>
 (function(){
-  var root=document.documentElement,pick='en';
+  var root=document.documentElement,pick='hi';
   try{var s=localStorage.getItem('rvg-lang');if(s==='hi'||s==='en')pick=s;}catch(e){}
   function set(l){root.setAttribute('data-view',l);root.lang=l;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
@@ -541,6 +599,32 @@
     b.querySelector('.e-wa').addEventListener('click',function(){window.open('https://wa.me/919665612595?text='+encodeURIComponent(msg()),'_blank','noopener')});
     b.querySelector('.e-em').addEventListener('click',function(){location.href='mailto:realty@rudraventures.in?subject='+encodeURIComponent(b.dataset.head)+'&body='+encodeURIComponent(msg())});
   });
+})();
+</script>
+<script>
+/* final (01/12/2026): section links open the matching section in the language now shown,
+   and open any collapsed group that holds it; open/close all; print shows everything */
+(function(){
+  var root=document.documentElement;
+  function reveal(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+  function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+    var base=h.replace(/-hi$/,''),id=root.getAttribute('data-view')==='hi'?base+'-hi':base;
+    var el=document.getElementById(id)||document.getElementById(h);if(!el)return;
+    reveal(el);el.scrollIntoView();}
+  window.addEventListener('hashchange',go);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
+  function scope(b){var out=[];for(var el=b.parentElement.nextElementSibling;el&&el.tagName!=='H2';el=el.nextElementSibling){
+      if(el.tagName==='DETAILS')out.push(el);el.querySelectorAll&&el.querySelectorAll('details').forEach(function(d){out.push(d)});}return out;}
+  function label(b){var ds=scope(b),all=ds.length&&ds.every(function(d){return d.open});b.textContent=all?b.dataset.close:b.dataset.open;}
+  function labels(){document.querySelectorAll('.all-toggle button').forEach(label);}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.all-toggle button');if(!b)return;
+    var ds=scope(b),open=!ds.every(function(d){return d.open});
+    ds.forEach(function(d){d.open=open});labels();});
+  document.addEventListener('toggle',labels,true);
+  var was=[];
+  window.addEventListener('beforeprint',function(){was=[];document.querySelectorAll('details').forEach(function(d){was.push([d,d.open]);d.open=true;});});
+  window.addEventListener('afterprint',function(){was.forEach(function(x){x[0].open=x[1];});labels();});
 })();
 </script>
 </body>

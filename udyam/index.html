@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-view="en">
+<html lang="hi" data-view="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,6 +11,11 @@
 <title>Udyam Registration | Rudra Ventures Group</title>
 <meta name="description" content="Udyam (MSME) registration details of Rudra Ventures Group — UDYAM-MP-13-0065948.">
 <link rel="canonical" href="https://rudraventures.in/udyam/">
+<style>
+  /* final (01/12/2026): keep the language switch whole on narrow screens */
+  .top-inner .lang{flex:none}
+  .top-inner .brand{min-width:0}
+</style>
 </head>
 <body>
 <header class="top"><div class="top-inner">
@@ -68,7 +73,7 @@
 </footer>
 <script>
 (function(){
-  var root=document.documentElement,pick='en';
+  var root=document.documentElement,pick='hi';
   try{var s=localStorage.getItem('rvg-lang');if(s==='hi'||s==='en')pick=s;}catch(e){}
   function set(l){root.setAttribute('data-view',l);root.lang=l;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});

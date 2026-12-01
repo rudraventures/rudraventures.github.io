@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-view="en">
+<html lang="hi" data-view="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -227,6 +227,28 @@
   [data-lang-block="hi"] .num,[lang="hi"] .num{font-family:var(--num)}
   /* Devanagari has no true italic (Core §9.4): never slant Hindi text */
   [data-lang-block="hi"],[data-lang-block="hi"] *,[lang="hi"],[lang="hi"] *{font-style:normal!important}
+  /* final (01/12/2026): quick actions, section links, expandable groups */
+  .quick{margin-top:18px}
+  .seal .quick{margin:0 0 18px}
+  .quick .q-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .quick .q-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-weight:600}
+  .quick .q-btn.q-main{background:var(--gold);color:var(--field)}
+  .quick .q-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .quick .q-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-size:.95rem}
+  .quick a:focus-visible,.all-toggle button:focus-visible,details.grp summary:focus-visible,.p-chips a:focus-visible{outline:2px solid var(--field);outline-offset:2px}
+  .quick a:focus-visible{outline-color:#FFFFFF}
+  h2[id]{scroll-margin-top:16px}
+  details.grp{border:0;border-bottom:1px solid #e6d7a8;padding:0}
+  details.grp>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary::before{content:"+";flex:none;width:1.4em;text-align:center;font-weight:600;color:var(--field)}
+  details.grp[open]>summary::before{content:"\2212"}
+  details.grp>summary h3{display:inline;margin:0;font-size:1.02rem}
+  details.grp>ul{margin-top:2px}
+  .all-toggle{margin:2px 0 4px;text-align:right}
+  .all-toggle button{font:inherit;font-size:.9rem;min-height:44px;padding:6px 12px;background:transparent;border:1px solid #cdbb88;color:var(--field);cursor:pointer}
+  .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .p-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #e6d7a8;text-decoration:none}
 </style>
 </head>
 <body>
@@ -243,6 +265,12 @@
     <p class="tagline" data-lang-block="en" lang="en">Rooted Origin. Rising Ventures.</p>
     <p class="tagline" data-lang-block="hi" lang="hi">मूल में सत्य, उद्यम में उदय</p>
     <hr class="rule">
+    <nav class="quick" data-lang-block="en" lang="en" aria-label="Units">
+      <div class="q-row"><a class="q-btn q-main" href="realty/" lang="en">Rudra Realty Group</a><a class="q-btn q-main" href="wellness/" lang="en">Rudra Wellness Group</a></div>
+    </nav>
+    <nav class="quick" data-lang-block="hi" lang="hi" aria-label="इकाइयाँ">
+      <div class="q-row"><a class="q-btn q-main" href="realty/" lang="en">Rudra Realty Group</a><a class="q-btn q-main" href="wellness/" lang="en">Rudra Wellness Group</a></div>
+    </nav>
     <div class="contact">
       <a href="tel:+919665612595" aria-label="Call +91 96656 12595">
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#F2C65A" stroke-width="2"/><path d="M15.2 11.5l2.6-.4 1.6 4.3-1.9 1.4c.9 2 2.4 3.6 4.4 4.6l1.5-1.8 4.2 1.8-.5 2.6c-.2.8-1 1.3-1.8 1.2-6.2-.8-11-5.7-11.6-11.9-.1-.8.5-1.6 1.5-1.8z" fill="#F2C65A"/></svg>
@@ -260,7 +288,7 @@
       <p class="lead">Rudra Ventures Group is the parent enterprise of our registered units. Our vision is to build ventures that are rooted in integrity and open to verification — so that every statement we make can be checked at its source, and every service is settled in writing before it begins.</p>
       <div class="pillars">
         <div class="pillar"><h3>Rooted</h3><p>The rudraksha at the centre of our emblem stands for the origin from which each unit grows. The emblem of each unit carries the same rudraksha, as the mark of a common root.</p></div>
-        <div class="pillar"><h3>Verifiable</h3><p>Our registration, our units and our qualifications can each be checked with the authority that issued them. Nothing is published here that is not on record. <a href="udyam/">Verify our Udyam registration</a>.</p></div>
+        <div class="pillar"><h3>Verifiable</h3><p>Our registration, our units and our qualifications can each be checked with the authority that issued them. <a href="udyam/">Verify our Udyam registration</a>.</p></div>
         <div class="pillar"><h3>In writing</h3><p>The scope and terms of any service are agreed in writing before work begins. A confirmation about money or a signature is taken only in person or by registered post.</p></div>
         <div class="pillar"><h3>Reverence</h3><p>Land is regarded as a mother, and its transfer is handled with that respect. Yoga is taught, not prescribed as treatment. Each unit works only within its own field.</p></div>
       </div>
@@ -273,7 +301,7 @@
       <p class="lead">Rudra Ventures Group हमारी पंजीकृत इकाइयों का मूल उद्यम है। हमारी दृष्टि है — ऐसे उद्यमों का निर्माण, जिनकी जड़ें सत्यनिष्ठा में हों और जो सत्यापन के लिए सदैव खुले रहें; जिससे हमारा प्रत्येक कथन उसके मूल स्रोत से मिलाया जा सके, और प्रत्येक सेवा आरम्भ होने से पूर्व लिखित रूप में निर्धारित हो।</p>
       <div class="pillars">
         <div class="pillar"><h3>मूल</h3><p>हमारे emblem के केंद्र में स्थित रुद्राक्ष उस मूल का प्रतीक है, जिससे प्रत्येक इकाई विकसित होती है। प्रत्येक इकाई का emblem भी वही रुद्राक्ष धारण करता है — एक ही मूल के चिह्न के रूप में।</p></div>
-        <div class="pillar"><h3>सत्यापन</h3><p>हमारा पंजीयन, हमारी इकाइयाँ एवं हमारी योग्यताएँ — प्रत्येक को उसके जारीकर्ता प्राधिकारी से मिलाया जा सकता है। यहाँ ऐसा कुछ प्रकाशित नहीं, जो अभिलेख में न हो। <a href="udyam/">हमारा Udyam पंजीयन सत्यापित करें</a>।</p></div>
+        <div class="pillar"><h3>सत्यापन</h3><p>हमारा पंजीयन, हमारी इकाइयाँ एवं हमारी योग्यताएँ — प्रत्येक को उसके जारीकर्ता प्राधिकारी से मिलाया जा सकता है। <a href="udyam/">हमारा Udyam पंजीयन सत्यापित करें</a>।</p></div>
         <div class="pillar"><h3>लिखित</h3><p>किसी भी सेवा की सीमा एवं निबंधन कार्य आरम्भ होने से पूर्व लिखित रूप में निर्धारित होते हैं। धन अथवा हस्ताक्षर सम्बंधी पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से ली जाती है।</p></div>
         <div class="pillar"><h3>श्रद्धा</h3><p>भूमि को माता का स्थान प्राप्त है, और उसका हस्तांतरण उसी सम्मान के साथ किया जाता है। योग सिखाया जाता है, उपचार के रूप में नहीं दिया जाता। प्रत्येक इकाई केवल अपने क्षेत्र की सीमा में कार्य करती है।</p></div>
       </div>
@@ -365,7 +393,7 @@
 </div>
 <script>
 (function(){
-  var root=document.documentElement,pick='en';
+  var root=document.documentElement,pick='hi';
   try{var s=localStorage.getItem('rvg-lang');if(s==='hi'||s==='en')pick=s;}catch(e){}
   function set(l){root.setAttribute('data-view',l);root.lang=l;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});

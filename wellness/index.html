@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-view="en">
+<html lang="hi" data-view="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -72,6 +72,28 @@
   @media (max-width:560px){.enq-row{grid-template-columns:1fr}}
   /* Devanagari has no true italic (Core §9.4): never slant Hindi text */
   [data-lang-block="hi"],[data-lang-block="hi"] *,[lang="hi"],[lang="hi"] *{font-style:normal!important}
+  /* final (01/12/2026): quick actions, section links, expandable groups */
+  .quick{margin-top:18px}
+  .seal .quick{margin:0 0 18px}
+  .quick .q-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .quick .q-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-weight:600}
+  .quick .q-btn.q-main{background:var(--gold);color:var(--field)}
+  .quick .q-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .quick .q-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-bottom:1px solid var(--gold);color:var(--gold-light);text-decoration:none;font-size:.95rem}
+  .quick a:focus-visible,.all-toggle button:focus-visible,details.grp summary:focus-visible,.p-chips a:focus-visible{outline:2px solid var(--field);outline-offset:2px}
+  .quick a:focus-visible{outline-color:#FFFFFF}
+  h2[id]{scroll-margin-top:16px}
+  details.grp{border:0;border-bottom:1px solid #e6d7a8;padding:0}
+  details.grp>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
+  details.grp>summary::-webkit-details-marker{display:none}
+  details.grp>summary::before{content:"+";flex:none;width:1.4em;text-align:center;font-weight:600;color:var(--field)}
+  details.grp[open]>summary::before{content:"\2212"}
+  details.grp>summary h3{display:inline;margin:0;font-size:1.02rem}
+  details.grp>ul{margin-top:2px}
+  .all-toggle{margin:2px 0 4px;text-align:right}
+  .all-toggle button{font:inherit;font-size:.9rem;min-height:44px;padding:6px 12px;background:transparent;border:1px solid #cdbb88;color:var(--field);cursor:pointer}
+  .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+  .p-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #e6d7a8;text-decoration:none}
 </style>
 <title>Rudra Wellness Group | A Unit of Rudra Ventures Group</title>
 <meta name="description" content="Rudra Wellness Group — individual yoga guidance by a Yoga Instructor (NSQF Level 4, Grade A, QP BWS/Q2201), a unit of Rudra Ventures Group, UDYAM-MP-13-0065948. Junnardeo, Chhindwara, Madhya Pradesh.">
@@ -95,14 +117,22 @@
   <p class="l3">Yoga Instructor · NSQF Level <span class="num">4</span> · Grade A · <span style="white-space:nowrap">QP BWS/Q<span class="num">2201</span></span></p>
   <p class="tag" data-lang-block="en" lang="en">Nurturing Wellness. Enriching Lives.</p>
   <p class="tag" data-lang-block="hi" lang="hi">आरोग्य में जड़, जीवन में विस्तार</p>
+  <nav class="quick" data-lang-block="en" lang="en" aria-label="Quick actions">
+    <div class="q-row"><a class="q-btn q-main" href="tel:+919665612595">Call</a><a class="q-btn" href="https://wa.me/919665612595?text=Hello%2C%20I%20would%20like%20to%20speak%20about%20yoga%20guidance%20%28Rudra%20Wellness%20Group%29." rel="noopener">WhatsApp</a><a class="q-btn" href="#enquiry">Send an enquiry ↓</a></div>
+    <div class="q-chips"><a href="#before-the-first-consultation">Before the first consultation</a><a href="#what-this-guidance-is-and-is-not">What this guidance is, and is not</a><a href="#how-to-begin">How to begin</a><a href="#common-questions">Common questions</a></div>
+  </nav>
+  <nav class="quick" data-lang-block="hi" lang="hi" aria-label="त्वरित सम्पर्क">
+    <div class="q-row"><a class="q-btn q-main" href="tel:+919665612595">दूरभाष करें</a><a class="q-btn" href="https://wa.me/919665612595?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AF%E0%A5%8B%E0%A4%97-%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%28Rudra%20Wellness%20Group%29%20%E0%A4%95%E0%A5%87%20%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4" rel="noopener">WhatsApp</a><a class="q-btn" href="#enquiry-hi">पूछताछ भेजें ↓</a></div>
+    <div class="q-chips"><a href="#before-the-first-consultation-hi">प्रथम परामर्श से पूर्व</a><a href="#what-this-guidance-is-and-is-not-hi">यह मार्गदर्शन क्या है, और क्या नहीं</a><a href="#how-to-begin-hi">आरम्भ कैसे करें</a><a href="#common-questions-hi">सामान्य प्रश्न</a></div>
+  </nav>
 </section>
 
 <main>
 <section data-lang-block="en" lang="en">
-  <h2>Yoga for health</h2>
+  <h2 id="yoga-for-health">Yoga for health</h2>
   <p>Yoga is practised across the world for health — of the body, the mind and the spirit. Rudra Wellness Group teaches it in that spirit: as a practice for keeping well, not as a treatment for illness.</p>
 
-  <h2>How the guidance works</h2>
+  <h2 id="how-the-guidance-works">How the guidance works</h2>
   <p>Rudra Wellness Group offers individual yoga guidance. The aim is not to hold ongoing classes, but to give you a practice you can carry out yourself. You are told clearly which asanas, pranayama and meditation practices suit you, and which to avoid; your physician's restrictions always come first. The guidance proceeds in these steps:</p>
   <ol>
     <li>An assessment before practice begins</li>
@@ -112,20 +142,20 @@
     <li>Periodic follow-up to review progress and revise the plan</li>
   </ol>
 
-  <h2>Where</h2>
+  <h2 id="where">Where</h2>
   <p>Consultation takes place in Junnardeo, at the address below; you come to us. If you live elsewhere, consultation is available by video. Detailed correction of complex postures, and higher-risk practices, are not taught by video, because a camera does not show posture clearly enough. A video session is never recorded without your written consent.</p>
 
-  <h2>Before the first consultation</h2>
+  <h2 id="before-the-first-consultation">Before the first consultation</h2>
   <p>The first consultation takes place only after you provide clearance from your physician, or declare in writing that you have no active illness. If you take any medication, are recovering from surgery, are pregnant or have an injury, please say so at the assessment: some practices are unsuitable in such conditions, and your plan is made to avoid them.</p>
 
-  <h2>What this guidance is, and is not</h2>
+  <h2 id="what-this-guidance-is-and-is-not">What this guidance is, and is not</h2>
   <p>Rudra Wellness Group offers individual yoga guidance — Yoga Instructor, NSQF Level <span class="num">4</span> (QP BWS/Q<span class="num">2201</span>). This is yoga instruction for health promotion, not medical treatment. No illness is diagnosed, treated or prevented here, and the assessment before practice is not a diagnosis. For every decision about medical care, medicines or diet, please consult your physician. Yoga practice can go alongside medical treatment, not in its place.</p>
   <p>Only the general principles of yogic diet are discussed. A diet for your particular condition should come from your physician or a dietitian.</p>
 
-  <h2>Background</h2>
+  <h2 id="background">Background</h2>
   <p>Rajeev Shrivastava completed a <span class="num">250</span>-hour yoga teacher training at Patanjali Yogpeeth (Trust), Haridwar, in May <span class="num">2017</span>, and qualified as a Yoga Instructor, NSQF Level <span class="num">4</span>, Grade A, in February <span class="num">2019</span>.</p>
 
-  <h2>How to begin</h2>
+  <h2 id="how-to-begin">How to begin</h2>
   <ol>
     <li>Call, message us on WhatsApp, or write, and say what you are looking for.</li>
     <li>We say whether this guidance suits what you need, and what it would involve.</li>
@@ -135,7 +165,8 @@
   </ol>
   <p>No fee figure is published here, because a plan is made for one person at a time. The fee is stated to you before the guidance begins.</p>
 
-  <h2>Common questions</h2>
+  <h2 id="common-questions">Common questions</h2>
+  <p class="all-toggle"><button type="button" data-open="Open all" data-close="Close all">Open all</button></p>
   <details>
     <summary>Do I need any previous experience of yoga?</summary>
     <p>No. The plan is made from where you are now.</p>
@@ -161,14 +192,14 @@
     <p>Yes, for practice that can be guided safely by video. Detailed correction of difficult postures is done in person.</p>
   </details>
 
-  <h2>Your documents</h2>
+  <h2 id="your-documents">Your documents</h2>
   <p>Before we take any document for your consultation, you receive a written notice explaining why it is needed, how it is kept and what rights you have over it. Medical reports are not needed and no copy of them is kept; your physician's clearance, or your own written declaration, is enough. Please do not send medical reports by WhatsApp or email. See also our <a href="../privacy/">privacy page</a>.</p>
 
-  <h2>Working with us</h2>
+  <h2 id="working-with-us">Working with us</h2>
   <p>Certified yoga instructors who wish to work with us are welcome to write through the enquiry box below. A certificate must be valid on the day of association and is verified with the body that issued it. All guidance given with us follows the same limits as above — no diagnosis, no treatment, no advice on medicines.</p>
   <p>Every association begins with a written agreement, after a trial period; the terms are settled in each case. This is not an offer of employment.</p>
 
-  <h2>Send an enquiry</h2>
+  <h2 id="enquiry">Send an enquiry</h2>
   <div class="enq" data-head="Rudra Wellness Group — Enquiry" data-labels="Looking for|Guidance|Name|Place|Details">
     <p>Choose what you are looking for and write a line or two. The message is prepared on your own device and is sent only when you send it yourself on WhatsApp or by email.</p>
     <div class="enq-row"><label>What you are looking for<select class="e-subj"><option>Starting yoga for the first time</option><option>Regular practice for general health</option><option>Breathing practice and meditation</option><option>Taking my existing practice further</option><option>Practice alongside ongoing medical care</option><option>Spiritual practice</option><option>Working with us — certified instructor</option><option>Other</option></select></label>
@@ -181,15 +212,15 @@
     <p class="enq-warn">Replies are usually sent within two working days.</p>
   </div>
 
-  <h2>Contact</h2>
+  <h2 id="contact">Contact</h2>
   <p>Please call, message us on WhatsApp, or write to us.</p>
 </section>
 
 <section data-lang-block="hi" lang="hi">
-  <h2>स्वास्थ्य हेतु योग</h2>
+  <h2 id="yoga-for-health-hi">स्वास्थ्य हेतु योग</h2>
   <p>योग सम्पूर्ण विश्व में स्वास्थ्य के लिए किया जाता है — शरीर, मन एवं आत्मा, तीनों के स्तर पर। Rudra Wellness Group इसे इसी भाव से सिखाता है: स्वस्थ बने रहने के अभ्यास के रूप में, रोग के उपचार के रूप में नहीं।</p>
 
-  <h2>मार्गदर्शन की पद्धति</h2>
+  <h2 id="how-the-guidance-works-hi">मार्गदर्शन की पद्धति</h2>
   <p>Rudra Wellness Group व्यक्तिगत योग-मार्गदर्शन देता है। उद्देश्य निरन्तर कक्षा चलाना नहीं, अपितु आपको ऐसा अभ्यास देना है जिसे आप स्वयं कर सकें। कौन-से आसन, प्राणायाम एवं ध्यान-अभ्यास आपके लिए उपयुक्त हैं, और किनसे बचना आवश्यक है, यह आपको स्पष्ट बताया जाता है — इसमें आपके चिकित्सक के बताए निषेध सर्वोपरि रहते हैं। मार्गदर्शन इन चरणों में होता है:</p>
   <ol>
     <li>अभ्यास-पूर्व मूल्यांकन</li>
@@ -199,20 +230,20 @@
     <li>प्रगति-समीक्षा एवं योजना-संशोधन हेतु आवधिक अनुवर्तन</li>
   </ol>
 
-  <h2>स्थान</h2>
+  <h2 id="where-hi">स्थान</h2>
   <p>परामर्श जुन्नारदेव में, नीचे दिए पते पर होता है — साधक स्वयं आते हैं। दूरस्थ साधकों हेतु video परामर्श उपलब्ध है। जटिल आसनों का सूक्ष्म सुधार एवं उच्च-जोखिम वाले अभ्यास video पर नहीं सिखाए जाते, क्योंकि camera में मुद्रा पर्याप्त स्पष्ट नहीं दिखती। आपकी लिखित सहमति के बिना कोई video सत्र record नहीं किया जाता।</p>
 
-  <h2>प्रथम परामर्श से पूर्व</h2>
+  <h2 id="before-the-first-consultation-hi">प्रथम परामर्श से पूर्व</h2>
   <p>प्रथम परामर्श तभी होता है जब आप अपने चिकित्सक की अनुमति प्रस्तुत करें, अथवा लिखित रूप से घोषित करें कि आपको कोई सक्रिय रोग नहीं है। यदि आप कोई औषधि ले रहे हैं, कुछ समय पूर्व शल्यक्रिया हुई है, गर्भावस्था है अथवा कोई चोट है, तो मूल्यांकन के समय अवश्य बताएँ — ऐसी स्थितियों में कुछ अभ्यास अनुपयुक्त होते हैं, और आपकी योजना उन्हें छोड़कर बनाई जाती है।</p>
 
-  <h2>यह मार्गदर्शन क्या है, और क्या नहीं</h2>
+  <h2 id="what-this-guidance-is-and-is-not-hi">यह मार्गदर्शन क्या है, और क्या नहीं</h2>
   <p>Rudra Wellness Group व्यक्तिगत योग-मार्गदर्शन देता है — Yoga Instructor, NSQF Level <span class="num">4</span> (QP BWS/Q<span class="num">2201</span>)। यह स्वास्थ्य-संवर्धन हेतु योग-शिक्षण है, चिकित्सा नहीं। यहाँ किसी रोग का निदान, उपचार अथवा निवारण नहीं किया जाता, और अभ्यास-पूर्व मूल्यांकन रोग-निदान नहीं है। चिकित्सा, औषधि अथवा आहार-सम्बन्धी प्रत्येक निर्णय हेतु अपने चिकित्सक से परामर्श लें। योगाभ्यास चिकित्सकीय उपचार के साथ हो सकता है, उसके स्थान पर नहीं।</p>
   <p>यहाँ केवल योगिक आहार के सामान्य सिद्धांतों की चर्चा होती है। आपकी विशेष स्थिति हेतु आहार आपके चिकित्सक अथवा आहार-विशेषज्ञ से ही लें।</p>
 
-  <h2>पृष्ठभूमि</h2>
+  <h2 id="background-hi">पृष्ठभूमि</h2>
   <p>राजीव श्रीवास्तव ने मई <span class="num">2017</span> में पतंजलि योगपीठ (Trust), हरिद्वार से <span class="num">250</span> घंटे का योग शिक्षक प्रशिक्षण पूर्ण किया, तथा फरवरी <span class="num">2019</span> में Yoga Instructor, NSQF Level <span class="num">4</span>, Grade A योग्यता प्राप्त की।</p>
 
-  <h2>आरम्भ कैसे करें</h2>
+  <h2 id="how-to-begin-hi">आरम्भ कैसे करें</h2>
   <ol>
     <li>दूरभाष, WhatsApp अथवा email से सम्पर्क करें और बताएँ कि आप क्या चाहते हैं।</li>
     <li>हम बताते हैं कि यह मार्गदर्शन आपकी आवश्यकता के अनुकूल है अथवा नहीं, और उसमें क्या सम्मिलित होगा।</li>
@@ -222,7 +253,8 @@
   </ol>
   <p>शुल्क की कोई राशि यहाँ प्रकाशित नहीं की जाती, क्योंकि योजना एक-एक व्यक्ति के लिए बनाई जाती है। शुल्क आपको अभ्यास आरम्भ होने से पूर्व बता दिया जाता है।</p>
 
-  <h2>सामान्य प्रश्न</h2>
+  <h2 id="common-questions-hi">सामान्य प्रश्न</h2>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
   <details>
     <summary>क्या पूर्व में योगाभ्यास का अनुभव आवश्यक है?</summary>
     <p>नहीं। योजना वहीं से बनती है जहाँ आप इस समय हैं।</p>
@@ -248,14 +280,14 @@
     <p>हाँ, उस अभ्यास हेतु जिसका मार्गदर्शन video पर सुरक्षित रूप से सम्भव हो। कठिन आसनों का विस्तृत संशोधन प्रत्यक्ष भेंट में ही होता है।</p>
   </details>
 
-  <h2>आपके अभिलेख</h2>
+  <h2 id="your-documents-hi">आपके अभिलेख</h2>
   <p>परामर्श हेतु कोई भी अभिलेख लेने से पूर्व आपको एक लिखित सूचना दी जाती है, जिसमें बताया जाता है कि वह क्यों आवश्यक है, कैसे रखा जाता है, और उस पर आपके क्या अधिकार हैं। चिकित्सकीय Report की आवश्यकता नहीं है, और उसकी कोई प्रति नहीं रखी जाती; चिकित्सक की अनुमति अथवा आपकी लिखित घोषणा पर्याप्त है। कृपया कोई चिकित्सकीय Report WhatsApp अथवा email से न भेजें। <a href="../privacy/">गोपनीयता पृष्ठ</a> भी देखें।</p>
 
-  <h2>हमारे साथ कार्य</h2>
+  <h2 id="working-with-us-hi">हमारे साथ कार्य</h2>
   <p>प्रमाणित योग-प्रशिक्षक, जो हमारे साथ कार्य करना चाहते हैं, नीचे पूछताछ-खंड से लिख सकते हैं। प्रमाण-पत्र सहयोग के दिन वैध होना चाहिए, और उसका सत्यापन जारीकर्ता संस्था से किया जाता है। हमारे साथ दिया गया प्रत्येक मार्गदर्शन ऊपर बताई गई सीमाओं में ही होगा — न निदान, न उपचार, न औषधि-सम्बंधी परामर्श।</p>
   <p>प्रत्येक सम्बंध परीक्षण-अवधि के पश्चात्, लिखित अनुबंध से ही आरम्भ होता है; निबंधन प्रत्येक प्रकरण में पृथक् निर्धारित होते हैं। यह नियोजन का प्रस्ताव नहीं है।</p>
 
-  <h2>पूछताछ भेजें</h2>
+  <h2 id="enquiry-hi">पूछताछ भेजें</h2>
   <div class="enq" data-head="Rudra Wellness Group — पूछताछ" data-labels="उद्देश्य|मार्गदर्शन|नाम|स्थान|विवरण">
     <p>आप क्या चाहते हैं, यह चुनें और एक-दो पंक्तियाँ लिखें। सन्देश आपके अपने उपकरण पर तैयार होता है, और तभी जाता है जब आप स्वयं उसे WhatsApp अथवा email से भेजते हैं।</p>
     <div class="enq-row"><label>आप क्या चाहते हैं<select class="e-subj"><option>पहली बार योगाभ्यास आरम्भ करना</option><option>सामान्य स्वास्थ्य हेतु नियमित अभ्यास</option><option>प्राणायाम एवं ध्यान</option><option>पूर्व अभ्यास को आगे बढ़ाना</option><option>चिकित्सकीय उपचार के साथ योगाभ्यास</option><option>आध्यात्मिक साधना</option><option>हमारे साथ कार्य — प्रमाणित योग-प्रशिक्षक</option><option>अन्य</option></select></label>
@@ -268,7 +300,7 @@
     <p class="enq-warn">उत्तर सामान्यतः दो कार्य-दिवसों के भीतर दिया जाता है।</p>
   </div>
 
-  <h2>सम्पर्क</h2>
+  <h2 id="contact-hi">सम्पर्क</h2>
   <p>कृपया दूरभाष, WhatsApp अथवा email से सम्पर्क करें।</p>
 </section>
 
@@ -307,7 +339,7 @@
 </footer>
 <script>
 (function(){
-  var root=document.documentElement,pick='en';
+  var root=document.documentElement,pick='hi';
   try{var s=localStorage.getItem('rvg-lang');if(s==='hi'||s==='en')pick=s;}catch(e){}
   function set(l){root.setAttribute('data-view',l);root.lang=l;
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
@@ -331,6 +363,32 @@
     b.querySelector('.e-wa').addEventListener('click',function(){window.open('https://wa.me/919665612595?text='+encodeURIComponent(msg()),'_blank','noopener')});
     b.querySelector('.e-em').addEventListener('click',function(){location.href='mailto:care@rudraventures.in?subject='+encodeURIComponent(b.dataset.head)+'&body='+encodeURIComponent(msg())});
   });
+})();
+</script>
+<script>
+/* final (01/12/2026): section links open the matching section in the language now shown,
+   and open any collapsed group that holds it; open/close all; print shows everything */
+(function(){
+  var root=document.documentElement;
+  function reveal(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+  function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+    var base=h.replace(/-hi$/,''),id=root.getAttribute('data-view')==='hi'?base+'-hi':base;
+    var el=document.getElementById(id)||document.getElementById(h);if(!el)return;
+    reveal(el);el.scrollIntoView();}
+  window.addEventListener('hashchange',go);
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
+  function scope(b){var out=[];for(var el=b.parentElement.nextElementSibling;el&&el.tagName!=='H2';el=el.nextElementSibling){
+      if(el.tagName==='DETAILS')out.push(el);el.querySelectorAll&&el.querySelectorAll('details').forEach(function(d){out.push(d)});}return out;}
+  function label(b){var ds=scope(b),all=ds.length&&ds.every(function(d){return d.open});b.textContent=all?b.dataset.close:b.dataset.open;}
+  function labels(){document.querySelectorAll('.all-toggle button').forEach(label);}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.all-toggle button');if(!b)return;
+    var ds=scope(b),open=!ds.every(function(d){return d.open});
+    ds.forEach(function(d){d.open=open});labels();});
+  document.addEventListener('toggle',labels,true);
+  var was=[];
+  window.addEventListener('beforeprint',function(){was=[];document.querySelectorAll('details').forEach(function(d){was.push([d,d.open]);d.open=true;});});
+  window.addEventListener('afterprint',function(){was.forEach(function(x){x[0].open=x[1];});labels();});
 })();
 </script>
 </body>
