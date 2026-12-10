@@ -94,6 +94,14 @@
   .all-toggle button{font:inherit;font-size:.9rem;min-height:44px;padding:6px 12px;background:transparent;border:1px solid #cdbb88;color:var(--field);cursor:pointer}
   .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
   .p-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #e6d7a8;text-decoration:none}
+  /* P0 (10/12/2026): enquiry checks, preview and channel notice */
+  .enq-note{font-size:.88rem;color:#5a4a2a;margin:8px 0 4px}
+  .enq-err{font-size:.92rem;color:#8a1c1c;font-weight:600;margin:8px 0 0}
+  .enq-err:empty{display:none}
+  .enq-pv{white-space:pre-wrap;font:inherit;font-size:.95rem;background:#fffdf6;border:1px dashed #cdbb88;padding:10px 12px;margin:10px 0 0}
+  .enq-pv[hidden]{display:none}
+  .enq-btns .e-pv{background:#fff;color:var(--field)}
+  .enq [aria-invalid="true"]{border-color:#8a1c1c;outline:1px solid #8a1c1c}
 </style>
 <title>Rudra Wellness Group | A Unit of Rudra Ventures Group</title>
 <meta name="description" content="Rudra Wellness Group — individual yoga guidance by a Yoga Instructor (NSQF Level 4, Grade A, QP BWS/Q2201), a unit of Rudra Ventures Group, UDYAM-MP-13-0065948. Junnardeo, Chhindwara, Madhya Pradesh.">
@@ -202,13 +210,16 @@
   <h2 id="enquiry">Send an enquiry</h2>
   <div class="enq" data-head="Rudra Wellness Group — Enquiry" data-labels="Looking for|Guidance|Name|Place|Details">
     <p>Choose what you are looking for and write a line or two. The message is prepared on your own device and is sent only when you send it yourself on WhatsApp or by email.</p>
-    <div class="enq-row"><label>What you are looking for<select class="e-subj"><option>Starting yoga for the first time</option><option>Regular practice for general health</option><option>Breathing practice and meditation</option><option>Taking my existing practice further</option><option>Practice alongside ongoing medical care</option><option>Spiritual practice</option><option>Working with us — certified instructor</option><option>Other</option></select></label>
-    <label>Guidance<select class="e-mode"><option>In person</option><option>Online</option></select></label></div>
-    <div class="enq-row"><label>Your name<input class="e-name" type="text" autocomplete="off"></label>
-    <label>Place / district<input class="e-place" type="text" autocomplete="off"></label></div>
-    <label>Brief description<textarea class="e-desc" rows="3"></textarea></label>
+    <div class="enq-row"><label>What you are looking for<select class="e-subj" required aria-required="true"><option value="" selected disabled>— Select —</option><option>Starting yoga for the first time</option><option>Regular practice for general health</option><option>Breathing practice and meditation</option><option>Taking my existing practice further</option><option>Practice alongside ongoing medical care</option><option>Spiritual practice</option><option>Working with us — certified instructor</option><option>Other</option></select></label>
+    <label>Guidance<select class="e-mode" required aria-required="true"><option value="" selected disabled>— Select —</option><option>In person</option><option>Online</option></select></label></div>
+    <div class="enq-row"><label>Your name<input class="e-name" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label>
+    <label>Place / district<input class="e-place" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label></div>
+    <label>Brief description<textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
     <p class="enq-warn">Please do not write about any illness, medicine or medical report here. If you have a medical condition, it is discussed at the first meeting, with your physician's clearance.</p>
-    <div class="enq-btns"><button type="button" class="e-wa">Send on WhatsApp</button><button type="button" class="e-em">Send by email</button></div>
+    <p class="enq-note">Pressing “Send on WhatsApp” passes this message to WhatsApp (Meta); it reaches us only when you send it there.</p>
+    <div class="enq-btns"><button type="button" class="e-wa">Send on WhatsApp</button><button type="button" class="e-em">Send by email</button><button type="button" class="e-pv" data-label="See / copy message">See / copy message</button></div>
+    <p class="enq-err" role="alert" aria-live="polite"></p>
+    <pre class="enq-pv" hidden></pre>
     <p class="enq-warn">Replies are usually sent within two working days.</p>
   </div>
 
@@ -290,13 +301,16 @@
   <h2 id="enquiry-hi">पूछताछ भेजें</h2>
   <div class="enq" data-head="Rudra Wellness Group — पूछताछ" data-labels="उद्देश्य|मार्गदर्शन|नाम|स्थान|विवरण">
     <p>आप क्या चाहते हैं, यह चुनें और एक-दो पंक्तियाँ लिखें। सन्देश आपके अपने उपकरण पर तैयार होता है, और तभी जाता है जब आप स्वयं उसे WhatsApp अथवा email से भेजते हैं।</p>
-    <div class="enq-row"><label>आप क्या चाहते हैं<select class="e-subj"><option>पहली बार योगाभ्यास आरम्भ करना</option><option>सामान्य स्वास्थ्य हेतु नियमित अभ्यास</option><option>प्राणायाम एवं ध्यान</option><option>पूर्व अभ्यास को आगे बढ़ाना</option><option>चिकित्सकीय उपचार के साथ योगाभ्यास</option><option>आध्यात्मिक साधना</option><option>हमारे साथ कार्य — प्रमाणित योग-प्रशिक्षक</option><option>अन्य</option></select></label>
-    <label>मार्गदर्शन<select class="e-mode"><option>प्रत्यक्ष</option><option>online</option></select></label></div>
-    <div class="enq-row"><label>आपका नाम<input class="e-name" type="text" autocomplete="off"></label>
-    <label>स्थान / जिला<input class="e-place" type="text" autocomplete="off"></label></div>
-    <label>संक्षिप्त विवरण<textarea class="e-desc" rows="3"></textarea></label>
+    <div class="enq-row"><label>आप क्या चाहते हैं<select class="e-subj" required aria-required="true"><option value="" selected disabled>— चुनें —</option><option>पहली बार योगाभ्यास आरम्भ करना</option><option>सामान्य स्वास्थ्य हेतु नियमित अभ्यास</option><option>प्राणायाम एवं ध्यान</option><option>पूर्व अभ्यास को आगे बढ़ाना</option><option>चिकित्सकीय उपचार के साथ योगाभ्यास</option><option>आध्यात्मिक साधना</option><option>हमारे साथ कार्य — प्रमाणित योग-प्रशिक्षक</option><option>अन्य</option></select></label>
+    <label>मार्गदर्शन<select class="e-mode" required aria-required="true"><option value="" selected disabled>— चुनें —</option><option>प्रत्यक्ष</option><option>online</option></select></label></div>
+    <div class="enq-row"><label>आपका नाम<input class="e-name" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label>
+    <label>स्थान / जिला<input class="e-place" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label></div>
+    <label>संक्षिप्त विवरण<textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
     <p class="enq-warn">कृपया यहाँ किसी रोग, औषधि अथवा चिकित्सकीय Report के विषय में न लिखें। यदि कोई चिकित्सकीय स्थिति है, तो उस पर प्रथम भेंट में, चिकित्सक की अनुमति के साथ, बात होती है।</p>
-    <div class="enq-btns"><button type="button" class="e-wa">WhatsApp पर भेजें</button><button type="button" class="e-em">email से भेजें</button></div>
+    <p class="enq-note">“WhatsApp पर भेजें” दबाने पर यह सन्देश WhatsApp (Meta) तक पहुँचता है; हमें तभी मिलता है जब आप वहाँ भेजें।</p>
+    <div class="enq-btns"><button type="button" class="e-wa">WhatsApp पर भेजें</button><button type="button" class="e-em">email से भेजें</button><button type="button" class="e-pv" data-label="सन्देश देखें / copy करें">सन्देश देखें / copy करें</button></div>
+    <p class="enq-err" role="alert" aria-live="polite"></p>
+    <pre class="enq-pv" hidden></pre>
     <p class="enq-warn">उत्तर सामान्यतः दो कार्य-दिवसों के भीतर दिया जाता है।</p>
   </div>
 
@@ -335,7 +349,7 @@
   <p class="who"><span data-lang-block="en">Rajeev Shrivastava, Proprietor</span> <span data-lang-block="hi">राजीव श्रीवास्तव, Proprietor</span></p>
   <p class="note"><span data-lang-block="en">Information on this page is general. It is not medical advice.</span> <span data-lang-block="hi">इस पृष्ठ की सूचना सामान्य है। यह चिकित्सकीय परामर्श नहीं है।</span></p>
   <p><a href="../"><span data-lang-block="en">Home</span> <span data-lang-block="hi">मुख्य पृष्ठ</span></a> · <a href="../realty/">Realty</a> · <a href="../wellness/">Wellness</a> · <a href="../udyam/">Udyam</a> · <a href="../privacy/"><span data-lang-block="en">Privacy</span> <span data-lang-block="hi">गोपनीयता</span></a></p>
-  <p class="upd"><span data-lang-block="en">Last updated: </span> <span data-lang-block="hi">अंतिम अद्यतन: </span><span class="num">01/12/2026</span></p>
+  <p class="upd"><span data-lang-block="en">Last updated: </span> <span data-lang-block="hi">अंतिम अद्यतन: </span><span class="num">10/12/2026</span></p>
 </footer>
 <script>
 (function(){
@@ -389,6 +403,37 @@
   var was=[];
   window.addEventListener('beforeprint',function(){was=[];document.querySelectorAll('details').forEach(function(d){was.push([d,d.open]);d.open=true;});});
   window.addEventListener('afterprint',function(){was.forEach(function(x){x[0].open=x[1];});labels();});
+})();
+</script>
+<script>
+/* P0 (10/12/2026): required choices and fields are checked before WhatsApp or email opens;
+   the message can be seen and copied first. Nothing is stored or sent by this website. */
+(function(){
+  var T={en:{need:'Please fill in: ',copied:'Copied.',copyfail:'Select the text above and copy it.'},
+         hi:{need:'कृपया ये भरें: ',copied:'copy हो गया।',copyfail:'ऊपर का पाठ चुनकर copy करें।'}};
+  document.querySelectorAll('.enq').forEach(function(b){
+    var sec=b.closest('[data-lang-block]'),lg=(sec&&sec.getAttribute('data-lang-block'))==='hi'?'hi':'en',t=T[lg];
+    var L=b.dataset.labels.split('|'),order=['.e-subj'];
+    if(b.querySelector('.e-mode'))order.push('.e-mode');
+    order=order.concat(['.e-name','.e-place','.e-desc']);
+    var req=order.slice(0,order.length-1),err=b.querySelector('.enq-err'),pv=b.querySelector('.enq-pv');
+    function val(c){var e=b.querySelector(c);return e?e.value.trim():''}
+    function text(){var s=b.dataset.head;order.forEach(function(c,i){if(val(c))s+='\n'+L[i]+': '+val(c)});return s}
+    function check(){var miss=[],first=null;
+      req.forEach(function(c,i){var e=b.querySelector(c),bad=!val(c);if(e)e.setAttribute('aria-invalid',bad?'true':'false');
+        if(bad){miss.push(L[i]);if(!first)first=e;}});
+      err.textContent=miss.length?t.need+miss.join(', '):'';
+      if(first)first.focus();return !miss.length}
+    b.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim()){e.target.setAttribute('aria-invalid','false')}},true);
+    b.addEventListener('click',function(e){
+      var btn=e.target.closest('button');if(!btn||!b.contains(btn))return;
+      if(btn.classList.contains('e-wa')||btn.classList.contains('e-em')){if(!check()){e.preventDefault();e.stopImmediatePropagation();}return;}
+      if(btn.classList.contains('e-pv')){if(!check())return;pv.textContent=text();pv.hidden=false;
+        var done=function(){err.textContent=''};
+        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(pv.textContent).then(function(){btn.dataset.ok='1';btn.textContent=t.copied;setTimeout(function(){btn.textContent=btn.dataset.label},2000)},function(){err.textContent=t.copyfail})}
+        else{err.textContent=t.copyfail}}
+    },true);
+  });
 })();
 </script>
 </body>

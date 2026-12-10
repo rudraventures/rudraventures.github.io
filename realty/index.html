@@ -97,6 +97,14 @@
   .all-toggle button{font:inherit;font-size:.9rem;min-height:44px;padding:6px 12px;background:transparent;border:1px solid #cdbb88;color:var(--field);cursor:pointer}
   .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
   .p-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #e6d7a8;text-decoration:none}
+  /* P0 (10/12/2026): enquiry checks, preview and channel notice */
+  .enq-note{font-size:.88rem;color:#5a4a2a;margin:8px 0 4px}
+  .enq-err{font-size:.92rem;color:#8a1c1c;font-weight:600;margin:8px 0 0}
+  .enq-err:empty{display:none}
+  .enq-pv{white-space:pre-wrap;font:inherit;font-size:.95rem;background:#fffdf6;border:1px dashed #cdbb88;padding:10px 12px;margin:10px 0 0}
+  .enq-pv[hidden]{display:none}
+  .enq-btns .e-pv{background:#fff;color:var(--field)}
+  .enq [aria-invalid="true"]{border-color:#8a1c1c;outline:1px solid #8a1c1c}
 </style>
 <title>Rudra Realty Group | A Unit of Rudra Ventures Group</title>
 <meta name="description" content="Rudra Realty Group — Strategic Realty Consultancy (NIC 68200), a unit of Rudra Ventures Group, UDYAM-MP-13-0065948. Junnardeo, Chhindwara, Madhya Pradesh.">
@@ -323,12 +331,15 @@
   <h2 id="enquiry">Send an enquiry</h2>
   <div class="enq" data-head="Rudra Realty Group — Enquiry" data-labels="Situation|Name|Place|Details">
     <p>Choose your situation and write a line or two. The message is prepared on your own device and is sent only when you send it yourself on WhatsApp or by email.</p>
-    <label>Your situation<select class="e-subj"><option>Before acquiring land — records check</option><option>Before transferring my land — records check</option><option>Investor — documentary position</option><option>Owner living away or abroad</option><option>Mutation / partition / succession</option><option>Land caught in a dispute</option><option>NA Conversion / Diversion</option><option>Working with us — field associate or local contact</option><option>Other</option></select></label>
-    <div class="enq-row"><label>Your name<input class="e-name" type="text" autocomplete="off"></label>
-    <label>Place / district<input class="e-place" type="text" autocomplete="off"></label></div>
-    <label>Brief description<textarea class="e-desc" rows="3"></textarea></label>
+    <label>Your situation<select class="e-subj" required aria-required="true"><option value="" selected disabled>— Select —</option><option>Before acquiring land — records check</option><option>Before transferring my land — records check</option><option>Investor — documentary position</option><option>Owner living away or abroad</option><option>Mutation / partition / succession</option><option>Land caught in a dispute</option><option>NA Conversion / Diversion</option><option>Working with us — field associate or local contact</option><option>Other</option></select></label>
+    <div class="enq-row"><label>Your name<input class="e-name" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label>
+    <label>Place / district<input class="e-place" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label></div>
+    <label>Brief description<textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
     <p class="enq-warn">Please do not write a Khasra number, an owner's name or any amount here. Such details are shared only in person.</p>
-    <div class="enq-btns"><button type="button" class="e-wa">Send on WhatsApp</button><button type="button" class="e-em">Send by email</button></div>
+    <p class="enq-note">Pressing “Send on WhatsApp” passes this message to WhatsApp (Meta); it reaches us only when you send it there.</p>
+    <div class="enq-btns"><button type="button" class="e-wa">Send on WhatsApp</button><button type="button" class="e-em">Send by email</button><button type="button" class="e-pv" data-label="See / copy message">See / copy message</button></div>
+    <p class="enq-err" role="alert" aria-live="polite"></p>
+    <pre class="enq-pv" hidden></pre>
     <p class="enq-warn">Replies are usually sent within two working days.</p>
   </div>
 
@@ -527,12 +538,15 @@
   <h2 id="enquiry-hi">पूछताछ भेजें</h2>
   <div class="enq" data-head="Rudra Realty Group — पूछताछ" data-labels="स्थिति|नाम|स्थान|विवरण">
     <p>अपनी स्थिति चुनें और एक-दो पंक्तियाँ लिखें। सन्देश आपके अपने उपकरण पर तैयार होता है, और तभी जाता है जब आप स्वयं उसे WhatsApp अथवा email से भेजते हैं।</p>
-    <label>आपकी स्थिति<select class="e-subj"><option>भूमि प्राप्त करने से पूर्व — अभिलेख-परीक्षण</option><option>अपनी भूमि के हस्तांतरण से पूर्व — अभिलेख-परीक्षण</option><option>Investor — अभिलेखीय स्थिति</option><option>दूरस्थ अथवा विदेश में रहने वाले स्वामी</option><option>नामांतरण / बँटवारा / उत्तराधिकार</option><option>विवाद में फँसी भूमि</option><option>NA Conversion / Diversion</option><option>हमारे साथ कार्य — क्षेत्रीय सहयोगी अथवा स्थानीय सम्पर्क</option><option>अन्य</option></select></label>
-    <div class="enq-row"><label>आपका नाम<input class="e-name" type="text" autocomplete="off"></label>
-    <label>स्थान / जिला<input class="e-place" type="text" autocomplete="off"></label></div>
-    <label>संक्षिप्त विवरण<textarea class="e-desc" rows="3"></textarea></label>
+    <label>आपकी स्थिति<select class="e-subj" required aria-required="true"><option value="" selected disabled>— चुनें —</option><option>भूमि प्राप्त करने से पूर्व — अभिलेख-परीक्षण</option><option>अपनी भूमि के हस्तांतरण से पूर्व — अभिलेख-परीक्षण</option><option>Investor — अभिलेखीय स्थिति</option><option>दूरस्थ अथवा विदेश में रहने वाले स्वामी</option><option>नामांतरण / बँटवारा / उत्तराधिकार</option><option>विवाद में फँसी भूमि</option><option>NA Conversion / Diversion</option><option>हमारे साथ कार्य — क्षेत्रीय सहयोगी अथवा स्थानीय सम्पर्क</option><option>अन्य</option></select></label>
+    <div class="enq-row"><label>आपका नाम<input class="e-name" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label>
+    <label>स्थान / जिला<input class="e-place" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label></div>
+    <label>संक्षिप्त विवरण<textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
     <p class="enq-warn">कृपया यहाँ कोई खसरा संख्या, स्वामी का नाम अथवा कोई राशि न लिखें। ऐसे विवरण केवल प्रत्यक्ष भेंट पर साझा किए जाते हैं।</p>
-    <div class="enq-btns"><button type="button" class="e-wa">WhatsApp पर भेजें</button><button type="button" class="e-em">email से भेजें</button></div>
+    <p class="enq-note">“WhatsApp पर भेजें” दबाने पर यह सन्देश WhatsApp (Meta) तक पहुँचता है; हमें तभी मिलता है जब आप वहाँ भेजें।</p>
+    <div class="enq-btns"><button type="button" class="e-wa">WhatsApp पर भेजें</button><button type="button" class="e-em">email से भेजें</button><button type="button" class="e-pv" data-label="सन्देश देखें / copy करें">सन्देश देखें / copy करें</button></div>
+    <p class="enq-err" role="alert" aria-live="polite"></p>
+    <pre class="enq-pv" hidden></pre>
     <p class="enq-warn">उत्तर सामान्यतः दो कार्य-दिवसों के भीतर दिया जाता है।</p>
   </div>
 
@@ -571,7 +585,7 @@
   <p class="who"><span data-lang-block="en">Rajeev Shrivastava, Proprietor &amp; Strategic Realty Consultant</span> <span data-lang-block="hi">राजीव श्रीवास्तव, Proprietor &amp; Strategic Realty Consultant</span></p>
   <p class="note"><span data-lang-block="en">Information on this page is general. The terms of any work are valid only in a written Mandate.</span> <span data-lang-block="hi">इस पृष्ठ की सूचना सामान्य है। किसी भी कार्य के निबंधन केवल लिखित Mandate में ही मान्य हैं।</span></p>
   <p><a href="../"><span data-lang-block="en">Home</span> <span data-lang-block="hi">मुख्य पृष्ठ</span></a> · <a href="../realty/">Realty</a> · <a href="../wellness/">Wellness</a> · <a href="../udyam/">Udyam</a> · <a href="../privacy/"><span data-lang-block="en">Privacy</span> <span data-lang-block="hi">गोपनीयता</span></a></p>
-  <p class="upd"><span data-lang-block="en">Last updated: </span> <span data-lang-block="hi">अंतिम अद्यतन: </span><span class="num">01/12/2026</span></p>
+  <p class="upd"><span data-lang-block="en">Last updated: </span> <span data-lang-block="hi">अंतिम अद्यतन: </span><span class="num">10/12/2026</span></p>
 </footer>
 <script>
 (function(){
@@ -625,6 +639,37 @@
   var was=[];
   window.addEventListener('beforeprint',function(){was=[];document.querySelectorAll('details').forEach(function(d){was.push([d,d.open]);d.open=true;});});
   window.addEventListener('afterprint',function(){was.forEach(function(x){x[0].open=x[1];});labels();});
+})();
+</script>
+<script>
+/* P0 (10/12/2026): required choices and fields are checked before WhatsApp or email opens;
+   the message can be seen and copied first. Nothing is stored or sent by this website. */
+(function(){
+  var T={en:{need:'Please fill in: ',copied:'Copied.',copyfail:'Select the text above and copy it.'},
+         hi:{need:'कृपया ये भरें: ',copied:'copy हो गया।',copyfail:'ऊपर का पाठ चुनकर copy करें।'}};
+  document.querySelectorAll('.enq').forEach(function(b){
+    var sec=b.closest('[data-lang-block]'),lg=(sec&&sec.getAttribute('data-lang-block'))==='hi'?'hi':'en',t=T[lg];
+    var L=b.dataset.labels.split('|'),order=['.e-subj'];
+    if(b.querySelector('.e-mode'))order.push('.e-mode');
+    order=order.concat(['.e-name','.e-place','.e-desc']);
+    var req=order.slice(0,order.length-1),err=b.querySelector('.enq-err'),pv=b.querySelector('.enq-pv');
+    function val(c){var e=b.querySelector(c);return e?e.value.trim():''}
+    function text(){var s=b.dataset.head;order.forEach(function(c,i){if(val(c))s+='\n'+L[i]+': '+val(c)});return s}
+    function check(){var miss=[],first=null;
+      req.forEach(function(c,i){var e=b.querySelector(c),bad=!val(c);if(e)e.setAttribute('aria-invalid',bad?'true':'false');
+        if(bad){miss.push(L[i]);if(!first)first=e;}});
+      err.textContent=miss.length?t.need+miss.join(', '):'';
+      if(first)first.focus();return !miss.length}
+    b.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim()){e.target.setAttribute('aria-invalid','false')}},true);
+    b.addEventListener('click',function(e){
+      var btn=e.target.closest('button');if(!btn||!b.contains(btn))return;
+      if(btn.classList.contains('e-wa')||btn.classList.contains('e-em')){if(!check()){e.preventDefault();e.stopImmediatePropagation();}return;}
+      if(btn.classList.contains('e-pv')){if(!check())return;pv.textContent=text();pv.hidden=false;
+        var done=function(){err.textContent=''};
+        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(pv.textContent).then(function(){btn.dataset.ok='1';btn.textContent=t.copied;setTimeout(function(){btn.textContent=btn.dataset.label},2000)},function(){err.textContent=t.copyfail})}
+        else{err.textContent=t.copyfail}}
+    },true);
+  });
 })();
 </script>
 </body>
