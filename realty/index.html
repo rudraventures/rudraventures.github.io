@@ -73,9 +73,7 @@
   .enq-btns button{font:inherit;font-weight:600;padding:10px 16px;border:1px solid var(--gold-deep);cursor:pointer}
   .e-wa{background:var(--field);color:var(--gold-light)} .e-em{background:#fff;color:var(--field)}
   @media (max-width:560px){.enq-row{grid-template-columns:1fr}}
-  /* Devanagari has no true italic (Core §9.4): never slant Hindi text */
   [data-lang-block="hi"],[data-lang-block="hi"] *,[lang="hi"],[lang="hi"] *{font-style:normal!important}
-  /* final (01/12/2026): quick actions, section links, expandable groups */
   .quick{margin-top:18px}
   .seal .quick{margin:0 0 18px}
   .quick .q-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -97,14 +95,18 @@
   .all-toggle button{font:inherit;font-size:.9rem;min-height:44px;padding:6px 12px;background:transparent;border:1px solid #cdbb88;color:var(--field);cursor:pointer}
   .p-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
   .p-chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #e6d7a8;text-decoration:none}
-  /* P0 (10/12/2026): enquiry checks, preview and channel notice */
   .enq-note{font-size:.88rem;color:#5a4a2a;margin:8px 0 4px}
   .enq-err{font-size:.92rem;color:#8a1c1c;font-weight:600;margin:8px 0 0}
-  .enq-err:empty{display:none}
-  .enq-pv{white-space:pre-wrap;font:inherit;font-size:.95rem;background:#fffdf6;border:1px dashed #cdbb88;padding:10px 12px;margin:10px 0 0}
-  .enq-pv[hidden]{display:none}
+  .enq-err:empty,.enq-st:empty{display:none}
+  .enq-pv{white-space:pre-wrap;overflow-wrap:break-word;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;background:#fffdf6;border:1px dashed #cdbb88;padding:10px 12px;margin:10px 0 0}
+  .enq-pv[hidden],.enq-cp[hidden],.enq label[hidden]{display:none}
   .enq-btns .e-pv{background:#fff;color:var(--field)}
+  .enq-cp{display:block;font:inherit;font-weight:600;padding:10px 16px;margin:8px 0 0;border:1px solid var(--gold-deep);background:#fff;color:var(--field);cursor:pointer}
+  .enq-st{font-size:.92rem;color:#5a4a2a;margin:6px 0 0}
   .enq [aria-invalid="true"]{border-color:#8a1c1c;outline:1px solid #8a1c1c}
+  .enq .opt{font-weight:400;color:#5a4a2a}
+  .enq-scope{font-size:.9rem;color:#5a4a2a;margin:8px 0 4px}
+  @media print{.enq,#enquiry,#enquiry-hi{display:none!important}}
 </style>
 <title>Rudra Realty Group | A Unit of Rudra Ventures Group</title>
 <meta name="description" content="Rudra Realty Group — Strategic Realty Consultancy (NIC 68200), a unit of Rudra Ventures Group, UDYAM-MP-13-0065948. Junnardeo, Chhindwara, Madhya Pradesh.">
@@ -259,7 +261,12 @@
 
   <h2 id="confirmations">Confirmations</h2>
   <p>Voices and writing styles can now be imitated easily. A confirmation about money or a signature is therefore taken only in person or by registered post, never by phone or WhatsApp alone.</p>
-  <p>Payment is made only to the account stated in the Mandate. That account is confirmed only in person or by registered post; treat any message asking you to pay into a different account as invalid.</p>
+  <p>Who receives each payment?</p>
+  <ul>
+    <li>Consultation fee under a Mandate: the land owner pays the consultation fee of Rudra Realty Group only into the account stated in that Mandate. Confirm the account only in person or by registered post; treat any message asking you to pay into a different account as invalid.</li>
+    <li>Land price, advance or token: the prospective owner pays it directly to the land owner through a bank. It never passes through the account of Rudra Realty Group or of any associate.</li>
+    <li>Government charges: the parties pay these directly to the government.</li>
+  </ul>
 
   <h2 id="your-documents">Your documents</h2>
   <p>Before we take any document for our work, you receive a written notice explaining why it is needed, how it is kept and what rights you have over it. See also our <a href="../privacy/">privacy page</a>.</p>
@@ -268,11 +275,11 @@
   <ol>
     <li>Call, message us on WhatsApp, or write. Tell us your situation in outline.</li>
     <li>We say whether the matter falls within our work, and what it would need. If it does not, we say that plainly.</li>
-    <li>We explain which records the first examination would start from.</li>
-    <li>The scope of the work and the fee are settled in writing in a Mandate. No consultation moves forward formally without it.</li>
+    <li>You can tell us what you are looking for even if you have not yet chosen any land. We explain the next step, and which records, if any, are needed.</li>
+    <li>Before formal work begins, the scope of the work and the consultation fee are set with you in writing. When a land owner appoints us to find a prospective owner or to assist with a transfer, these terms are recorded in the land owner's Mandate. No consultation moves forward formally without written terms.</li>
     <li>Before any document is taken from you, you receive a written notice about it.</li>
   </ol>
-  <p>No fee figure is published here, because the work differs from one matter to another. The fee is stated in the Mandate before the work begins, not afterwards.</p>
+  <p>The work differs from one matter to another, so no fee figure is published here. For work under a Mandate, the fee, or how it is calculated, is recorded in the Mandate before the work begins, not afterwards.</p>
 
   <h2 id="where-we-work">Where we work</h2>
   <p>Our work is centred on Junnardeo, district Chhindwara, Madhya Pradesh. A matter outside Madhya Pradesh is considered on its own facts.</p>
@@ -282,8 +289,8 @@
 
   <p class="faq-group">Mandate</p>
   <details>
-    <summary>What is a Mandate?</summary>
-    <p>A Mandate is a written agreement that sets out the scope and terms of our work. It gives clarity to both sides; no consultation moves forward formally without it.</p>
+    <summary>What is a Mandate, and when is it needed?</summary>
+    <p>A Mandate is the written agreement by which a land owner appoints Rudra Realty Group to assist with the transfer of the land on the owner's behalf. It sets out the work, the terms and the consultation fee. We place the land before a prospective owner only after the owner's Mandate is received. An enquiry, or a request to examine records, does not by itself authorise us to look for a prospective owner.</p>
   </details>
   <details>
     <summary>The land has already been discussed with others. Is that a problem?</summary>
@@ -303,7 +310,7 @@
   <p class="faq-group">Process</p>
   <details>
     <summary>How long does it take?</summary>
-    <p>It depends on the condition of the land, the records available and the finding of a prospective owner, so no fixed time can be given. The position is made clear at each stage.</p>
+    <p>The time for a records examination depends on its scope and on the records available. If the land owner's Mandate includes finding a prospective owner, the timing of the transfer also depends on that search. No fixed date can be given; the position is made clear at each stage.</p>
   </details>
   <details>
     <summary>Will I need to visit often?</summary>
@@ -326,20 +333,24 @@
 
   <h2 id="working-with-us">Working with us</h2>
   <p>If you work in the field — bringing information about land, or as a local contact in your area — and wish to work with us, please write through the enquiry box below. Any information is acted on only after the actual owner confirms it in writing, and a person working with us does not represent Rudra Realty Group before any party.</p>
-  <p>Every association begins with a written agreement, after a trial period of small, defined tasks; the terms are settled in each case. This is not an offer of employment.</p>
+  <p>After a trial period of small, defined tasks, an association begins only under a separate written agreement; the terms are settled in each case. That agreement does not authorise an associate to accept any payment on behalf of Rudra Realty Group. This is not an offer of employment.</p>
 
   <h2 id="enquiry">Send an enquiry</h2>
-  <div class="enq" data-head="Rudra Realty Group — Enquiry" data-labels="Situation|Name|Place|Details">
-    <p>Choose your situation and write a line or two. The message is prepared on your own device and is sent only when you send it yourself on WhatsApp or by email.</p>
-    <label>Your situation<select class="e-subj" required aria-required="true"><option value="" selected disabled>— Select —</option><option>Before acquiring land — records check</option><option>Before transferring my land — records check</option><option>Investor — documentary position</option><option>Owner living away or abroad</option><option>Mutation / partition / succession</option><option>Land caught in a dispute</option><option>NA Conversion / Diversion</option><option>Working with us — field associate or local contact</option><option>Other</option></select></label>
-    <div class="enq-row"><label>Your name<input class="e-name" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label>
-    <label>Place / district<input class="e-place" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label></div>
-    <label>Brief description<textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
+  <div class="enq" data-head="Rudra Realty Group — Enquiry" data-labels="Situation|Name|District|Details" data-mail="realty@rudraventures.in">
+    <p>Choose your situation and write a line or two. The message is prepared on your own device; this website does not store it.</p>
+    <p class="enq-scope">An enquiry only begins a conversation. It creates no Mandate or service agreement, and it is no promise that any land is available. Whether we take up the work depends on your need and the state of the matter. Before formal work begins, the scope of the work and the consultation fee are set in writing.</p>
+    <p class="enq-scope">When Rudra Realty Group places land before you under a land owner's Mandate, it acts for the land owner. The location of such land is given only after the Mandate is received, and a site visit follows the set procedure.</p>
+    <label>Your situation<select class="e-subj" required aria-required="true"><option value="" selected disabled>— Select —</option><option>Initial enquiry about acquiring land suited to my requirements</option><option>Before acquiring land — records check</option><option>Assistance in finding a prospective owner for the transfer of my land</option><option>Before transferring my land — records check</option><option>Investor — documentary position</option><option>Owner living away or abroad</option><option>Mutation / partition / succession</option><option>Land caught in a dispute</option><option>NA Conversion / Diversion</option><option>Working with us — field associate or local contact</option><option>Other</option></select></label>
+    <div class="enq-row"><label>Your name <span class="opt">(optional)</span><input class="e-name" type="text" autocomplete="off" maxlength="60"></label>
+    <label>District <span class="opt">(optional)</span><input class="e-place" type="text" autocomplete="off" maxlength="60"></label></div>
     <p class="enq-warn">Please do not write a Khasra number, an owner's name or any amount here. Such details are shared only in person.</p>
-    <p class="enq-note">Pressing “Send on WhatsApp” passes this message to WhatsApp (Meta); it reaches us only when you send it there.</p>
-    <div class="enq-btns"><button type="button" class="e-wa">Send on WhatsApp</button><button type="button" class="e-em">Send by email</button><button type="button" class="e-pv" data-label="See / copy message">See / copy message</button></div>
+    <label>Brief description <span class="opt">(optional)</span><textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
+    <p class="enq-note">Pressing “Send on WhatsApp” passes the text to WhatsApp (Meta) as it opens, and “Send by email” opens it in your email app. It reaches us only when you send it there.</p>
+    <div class="enq-btns"><button type="button" class="e-wa">Send on WhatsApp</button><button type="button" class="e-em">Send by email</button><button type="button" class="e-pv">See message</button></div>
     <p class="enq-err" role="alert" aria-live="polite"></p>
     <pre class="enq-pv" hidden></pre>
+    <button type="button" class="enq-cp" hidden>Copy</button>
+    <p class="enq-st" aria-live="polite"></p>
     <p class="enq-warn">Replies are usually sent within two working days.</p>
   </div>
 
@@ -362,7 +373,7 @@
   <p>हमारा परामर्श अभिलेखीय है, विधिक अभिमत नहीं; यह स्वामित्व की प्रत्याभूति भी नहीं देता। जहाँ विधिक अभिमत आवश्यक हो, वहाँ हम यह स्पष्ट बताते हैं, और वह अधिवक्ता से लिया जाना चाहिए।</p>
 
   <h2 id="who-you-are-hi">आप कौन हैं</h2>
-  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी समेटें">सभी खोलें</button></p>
 
   <details class="grp"><summary><h3>भू-स्वामी</h3></summary>
   <ul>
@@ -390,7 +401,7 @@
   <details class="grp"><summary><h3>दूरस्थ अथवा विदेश में रहने वाले स्वामी</h3></summary>
   <ul>
     <li>भारत में भूमि प्राप्त करने हेतु — अभिलेख-परीक्षण एवं मार्गदर्शन; प्रारम्भिक चरण आपके आए बिना भी आरम्भ हो सकते हैं।</li>
-    <li>अपनी भूमि के हस्तांतरण हेतु — अभिलेखों की पूर्व-तैयारी एवं स्वामित्व-सत्यापन।</li>
+    <li>अपनी भूमि के हस्तांतरण हेतु — अभिलेखों की पूर्व-व्यवस्था एवं स्वामित्व-सत्यापन।</li>
     <li>राजस्व-सम्बंधी चरणों में दूरस्थ मार्गदर्शन।</li>
     <li>धन अथवा हस्ताक्षर सम्बंधी पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से।</li>
   </ul>
@@ -413,7 +424,7 @@
   </details>
 
   <h2 id="records-to-check-hi">अभिलेख-जाँच</h2>
-  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी समेटें">सभी खोलें</button></p>
 
   <details class="grp"><summary><h3>भूमि प्राप्त करने से पूर्व</h3></summary>
   <ul>
@@ -466,7 +477,12 @@
 
   <h2 id="confirmations-hi">पुष्टि</h2>
   <p>आज स्वर एवं लेखन-शैली का अनुकरण सरलता से सम्भव है। अतः धन अथवा हस्ताक्षर सम्बंधी कोई भी पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से ली जाती है — केवल दूरभाष अथवा WhatsApp पर कभी नहीं।</p>
-  <p>भुगतान केवल Mandate में अंकित खाते में होता है। उस खाते की पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से होती है; किसी अन्य खाते में भुगतान का आग्रह करने वाले प्रत्येक सन्देश को अमान्य समझें।</p>
+  <p>किसे कौन-सा भुगतान करें?</p>
+  <ul>
+    <li>Mandate के अंतर्गत परामर्श शुल्क: भू-स्वामी Rudra Realty Group का परामर्श शुल्क केवल अपने Mandate में अंकित खाते में दें। खाते की पुष्टि केवल प्रत्यक्ष भेंट अथवा registered post से करें; किसी अन्य खाते में भुगतान का आग्रह करने वाले प्रत्येक सन्देश को अमान्य मानें।</li>
+    <li>भूमि का मूल्य, अग्रिम अथवा Token: भावी स्वामी यह राशि Bank के माध्यम से सीधे भू-स्वामी को दें। यह राशि Rudra Realty Group अथवा किसी सहयोगी के खाते से होकर कभी नहीं जाती।</li>
+    <li>शासकीय व्यय: पक्षकार इनका भुगतान स्वयं, सीधे शासन को करें।</li>
+  </ul>
 
   <h2 id="your-documents-hi">आपके अभिलेख</h2>
   <p>कार्य हेतु कोई भी अभिलेख लेने से पूर्व आपको एक लिखित सूचना दी जाती है, जिसमें बताया जाता है कि वह क्यों आवश्यक है, कैसे रखा जाता है, और उस पर आपके क्या अधिकार हैं। <a href="../privacy/">गोपनीयता पृष्ठ</a> भी देखें।</p>
@@ -475,22 +491,22 @@
   <ol>
     <li>दूरभाष, WhatsApp अथवा email से सम्पर्क करें। अपनी स्थिति संक्षेप में बताएँ।</li>
     <li>हम बताते हैं कि विषय हमारे कार्यक्षेत्र का है अथवा नहीं, और उसमें क्या आवश्यक होगा। यदि नहीं है, तो यह स्पष्ट कह देते हैं।</li>
-    <li>प्रारम्भिक परीक्षण किन अभिलेखों से आरम्भ होगा, यह स्पष्ट किया जाता है।</li>
-    <li>कार्य की सीमा एवं शुल्क Mandate में लिखित रूप से निर्धारित होते हैं। इसके बिना कोई परामर्श औपचारिक रूप से आगे नहीं बढ़ता।</li>
+    <li>भूमि चुने बिना भी आप अपनी आवश्यकता बता सकते हैं। हम अगला चरण समझाते हैं, और यदि अभिलेख आवश्यक हों, तो उनकी जानकारी देते हैं।</li>
+    <li>औपचारिक सेवा आरम्भ होने से पूर्व कार्य की सीमा एवं परामर्श शुल्क आपके साथ लिखित रूप में निर्धारित होते हैं। जब भू-स्वामी हमें भावी स्वामी की खोज अथवा हस्तांतरण में सहायता हेतु नियुक्त करते हैं, तब ये निबंधन उनके Mandate में अंकित होते हैं। लिखित निबंधनों के बिना कोई परामर्श औपचारिक रूप से आगे नहीं बढ़ता।</li>
     <li>आपसे कोई अभिलेख लेने से पूर्व उसकी लिखित सूचना दी जाती है।</li>
   </ol>
-  <p>शुल्क की कोई राशि यहाँ प्रकाशित नहीं की जाती, क्योंकि प्रत्येक प्रकरण भिन्न होता है। शुल्क कार्य आरम्भ होने से पूर्व Mandate में लिखा जाता है, पश्चात् नहीं।</p>
+  <p>प्रत्येक प्रकरण का कार्य भिन्न होता है, अतः शुल्क की कोई राशि यहाँ प्रकाशित नहीं की जाती। Mandate के अंतर्गत कार्य का शुल्क, अथवा उसकी गणना-पद्धति, कार्य आरम्भ होने से पूर्व Mandate में अंकित होती है, पश्चात् नहीं।</p>
 
   <h2 id="where-we-work-hi">कार्य-क्षेत्र</h2>
   <p>हमारा कार्य जुन्नारदेव, जिला छिंदवाड़ा, मध्यप्रदेश केंद्रित है। मध्यप्रदेश के बाहर का प्रकरण उसकी अपनी परिस्थिति के अनुसार देखा जाता है।</p>
 
   <h2 id="common-questions-hi">सामान्य प्रश्न</h2>
-  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी बंद करें">सभी खोलें</button></p>
+  <p class="all-toggle"><button type="button" data-open="सभी खोलें" data-close="सभी समेटें">सभी खोलें</button></p>
 
   <p class="faq-group">Mandate</p>
   <details>
-    <summary>Mandate क्या है?</summary>
-    <p>Mandate एक लिखित सहमति है, जो हमारे कार्य की सीमा एवं निबंधन स्पष्ट करती है। इससे दोनों पक्षों को स्पष्टता मिलती है; इसके बिना कोई परामर्श औपचारिक रूप से आगे नहीं बढ़ता।</p>
+    <summary>Mandate क्या है, और कब आवश्यक है?</summary>
+    <p>Mandate वह लिखित सहमति है, जिसके द्वारा भू-स्वामी अपनी ओर से भूमि के हस्तांतरण में सहायता हेतु Rudra Realty Group को नियुक्त करते हैं। इसमें कार्य की सीमा, निबंधन एवं परामर्श शुल्क अंकित होते हैं। भू-स्वामी का Mandate प्राप्त होने के पश्चात् ही उनकी भूमि किसी भावी स्वामी के समक्ष प्रस्तुत की जाती है। केवल पूछताछ अथवा अभिलेख-परीक्षण के अनुरोध से हमें भावी स्वामी की खोज का अधिकार नहीं मिलता।</p>
   </details>
   <details>
     <summary>भूमि की चर्चा पहले से अन्य लोगों से हो चुकी है। क्या यह बाधा है?</summary>
@@ -510,10 +526,10 @@
   <p class="faq-group">प्रक्रिया</p>
   <details>
     <summary>इसमें कितना समय लगता है?</summary>
-    <p>यह भूमि की स्थिति, उपलब्ध अभिलेखों एवं भावी स्वामी मिलने पर निर्भर है, अतः कोई निश्चित समय नहीं बताया जा सकता। प्रत्येक चरण पर स्थिति स्पष्ट की जाती है।</p>
+    <p>अभिलेख-परीक्षण की अवधि उसकी सीमा एवं उपलब्ध अभिलेखों पर निर्भर है। यदि भू-स्वामी के Mandate में भावी स्वामी की खोज भी सम्मिलित है, तो हस्तांतरण की अवधि भावी स्वामी मिलने पर भी निर्भर है। कोई निश्चित तिथि नहीं दी जा सकती; प्रत्येक चरण पर स्थिति स्पष्ट की जाती है।</p>
   </details>
   <details>
-    <summary>क्या मुझे बार-बार आना पड़ेगा?</summary>
+    <summary>क्या मुझे पुनः-पुनः आना पड़ेगा?</summary>
     <p>अधिकांश संवाद दूरभाष पर सम्भव है। प्रत्यक्ष भेंट केवल हस्ताक्षर एवं महत्त्वपूर्ण चरणों में आवश्यक होती है — आपकी ही सुरक्षा हेतु।</p>
   </details>
 
@@ -533,20 +549,24 @@
 
   <h2 id="working-with-us-hi">हमारे साथ कार्य</h2>
   <p>यदि आप क्षेत्र में कार्य करते हैं — भूमि की सूचना लाते हैं, अथवा अपने क्षेत्र में स्थानीय सम्पर्क हैं — और हमारे साथ कार्य करना चाहते हैं, तो नीचे पूछताछ-खंड से लिखें। कोई भी सूचना वास्तविक भू-स्वामी की लिखित पुष्टि के पश्चात् ही आगे बढ़ती है, और हमारे साथ कार्य करने वाला व्यक्ति किसी भी पक्ष के समक्ष Rudra Realty Group का प्रतिनिधित्व नहीं करता।</p>
-  <p>प्रत्येक सम्बंध छोटे एवं निर्धारित कार्यों की परीक्षण-अवधि के पश्चात्, लिखित अनुबंध से ही आरम्भ होता है; निबंधन प्रत्येक प्रकरण में पृथक् निर्धारित होते हैं। यह नियोजन का प्रस्ताव नहीं है।</p>
+  <p>छोटे एवं निर्धारित कार्यों की परीक्षण-अवधि के पश्चात् सहयोग केवल पृथक् लिखित अनुबंध से आरम्भ होता है; निबंधन प्रत्येक प्रकरण में पृथक् निर्धारित होते हैं। यह अनुबंध सहयोगी को Rudra Realty Group की ओर से कोई भुगतान स्वीकार करने का अधिकार नहीं देता। यह नियोजन का प्रस्ताव नहीं है।</p>
 
   <h2 id="enquiry-hi">पूछताछ भेजें</h2>
-  <div class="enq" data-head="Rudra Realty Group — पूछताछ" data-labels="स्थिति|नाम|स्थान|विवरण">
-    <p>अपनी स्थिति चुनें और एक-दो पंक्तियाँ लिखें। सन्देश आपके अपने उपकरण पर तैयार होता है, और तभी जाता है जब आप स्वयं उसे WhatsApp अथवा email से भेजते हैं।</p>
-    <label>आपकी स्थिति<select class="e-subj" required aria-required="true"><option value="" selected disabled>— चुनें —</option><option>भूमि प्राप्त करने से पूर्व — अभिलेख-परीक्षण</option><option>अपनी भूमि के हस्तांतरण से पूर्व — अभिलेख-परीक्षण</option><option>Investor — अभिलेखीय स्थिति</option><option>दूरस्थ अथवा विदेश में रहने वाले स्वामी</option><option>नामांतरण / बँटवारा / उत्तराधिकार</option><option>विवाद में फँसी भूमि</option><option>NA Conversion / Diversion</option><option>हमारे साथ कार्य — क्षेत्रीय सहयोगी अथवा स्थानीय सम्पर्क</option><option>अन्य</option></select></label>
-    <div class="enq-row"><label>आपका नाम<input class="e-name" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label>
-    <label>स्थान / जिला<input class="e-place" type="text" autocomplete="off" maxlength="60" required aria-required="true"></label></div>
-    <label>संक्षिप्त विवरण<textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
+  <div class="enq" data-head="Rudra Realty Group — पूछताछ" data-labels="स्थिति|नाम|जिला|विवरण" data-mail="realty@rudraventures.in">
+    <p>अपनी स्थिति चुनें और एक-दो पंक्तियाँ लिखें। सन्देश आपके अपने उपकरण पर ही बनता है; यह website उसे संग्रहीत नहीं करती।</p>
+    <p class="enq-scope">पूछताछ केवल प्रारम्भिक संवाद है। इससे कोई Mandate अथवा सेवा-अनुबंध नहीं बनता, और यह किसी भूमि की उपलब्धता का वचन भी नहीं है। कार्य की स्वीकार्यता आपकी आवश्यकता एवं प्रकरण की स्थिति पर निर्भर है। औपचारिक सेवा आरम्भ होने से पूर्व कार्य की सीमा एवं परामर्श शुल्क लिखित रूप में निर्धारित होते हैं।</p>
+    <p class="enq-scope">भू-स्वामी के Mandate के अंतर्गत भूमि प्रस्तुत करते समय Rudra Realty Group भू-स्वामी की ओर से कार्य करता है। ऐसी भूमि का स्थान Mandate प्राप्त होने के पश्चात् ही बताया जाता है, और Site Visit निर्धारित प्रक्रिया के अनुसार होता है।</p>
+    <label>आपकी स्थिति<select class="e-subj" required aria-required="true"><option value="" selected disabled>— चुनें —</option><option>अपनी आवश्यकता के अनुरूप भूमि प्राप्त करने हेतु प्रारम्भिक पूछताछ</option><option>भूमि प्राप्त करने से पूर्व — अभिलेख-परीक्षण</option><option>अपनी भूमि के हस्तांतरण हेतु भावी स्वामी की खोज में सहायता</option><option>अपनी भूमि के हस्तांतरण से पूर्व — अभिलेख-परीक्षण</option><option>Investor — अभिलेखीय स्थिति</option><option>दूरस्थ अथवा विदेश में रहने वाले स्वामी</option><option>नामांतरण / बँटवारा / उत्तराधिकार</option><option>विवाद में फँसी भूमि</option><option>NA Conversion / Diversion</option><option>हमारे साथ कार्य — क्षेत्रीय सहयोगी अथवा स्थानीय सम्पर्क</option><option>अन्य</option></select></label>
+    <div class="enq-row"><label>आपका नाम <span class="opt">(वैकल्पिक)</span><input class="e-name" type="text" autocomplete="off" maxlength="60"></label>
+    <label>जिला <span class="opt">(वैकल्पिक)</span><input class="e-place" type="text" autocomplete="off" maxlength="60"></label></div>
     <p class="enq-warn">कृपया यहाँ कोई खसरा संख्या, स्वामी का नाम अथवा कोई राशि न लिखें। ऐसे विवरण केवल प्रत्यक्ष भेंट पर साझा किए जाते हैं।</p>
-    <p class="enq-note">“WhatsApp पर भेजें” दबाने पर यह सन्देश WhatsApp (Meta) तक पहुँचता है; हमें तभी मिलता है जब आप वहाँ भेजें।</p>
-    <div class="enq-btns"><button type="button" class="e-wa">WhatsApp पर भेजें</button><button type="button" class="e-em">email से भेजें</button><button type="button" class="e-pv" data-label="सन्देश देखें / copy करें">सन्देश देखें / copy करें</button></div>
+    <label>संक्षिप्त विवरण <span class="opt">(वैकल्पिक)</span><textarea class="e-desc" rows="3" maxlength="500"></textarea></label>
+    <p class="enq-note">“WhatsApp पर भेजें” दबाते ही सन्देश का पाठ WhatsApp (Meta) तक पहुँच जाता है, और “email से भेजें” उसे आपके email app में खोलता है। हमें सन्देश तभी मिलता है जब आप वहाँ उसे भेजें।</p>
+    <div class="enq-btns"><button type="button" class="e-wa">WhatsApp पर भेजें</button><button type="button" class="e-em">email से भेजें</button><button type="button" class="e-pv">सन्देश देखें</button></div>
     <p class="enq-err" role="alert" aria-live="polite"></p>
     <pre class="enq-pv" hidden></pre>
+    <button type="button" class="enq-cp" hidden>copy करें</button>
+    <p class="enq-st" aria-live="polite"></p>
     <p class="enq-warn">उत्तर सामान्यतः दो कार्य-दिवसों के भीतर दिया जाता है।</p>
   </div>
 
@@ -583,9 +603,9 @@
   <p><a href="tel:+919665612595"><span class="num">+91 96656 12595</span></a> · <a href="mailto:realty@rudraventures.in">realty@rudraventures.in</a> · <a href="../realty/">rudraventures.in/realty</a></p>
   <p><span data-lang-block="en"><span class="num">56/1</span>, Behind Police Station, Junnardeo, District Chhindwara, Madhya Pradesh – <span class="num">480551</span></span> <span data-lang-block="hi" class="deva"><span class="num">56/1</span>, Police Station के पीछे, जुन्नारदेव, जिला छिंदवाड़ा, मध्यप्रदेश – <span class="num">480551</span></span></p>
   <p class="who"><span data-lang-block="en">Rajeev Shrivastava, Proprietor &amp; Strategic Realty Consultant</span> <span data-lang-block="hi">राजीव श्रीवास्तव, Proprietor &amp; Strategic Realty Consultant</span></p>
-  <p class="note"><span data-lang-block="en">Information on this page is general. The terms of any work are valid only in a written Mandate.</span> <span data-lang-block="hi">इस पृष्ठ की सूचना सामान्य है। किसी भी कार्य के निबंधन केवल लिखित Mandate में ही मान्य हैं।</span></p>
+  <p class="note"><span data-lang-block="en">This page provides general information. It is not a service agreement. We begin formal work only after both parties agree to the terms in writing.</span> <span data-lang-block="hi">इस पृष्ठ की सूचना सामान्य है। यह पृष्ठ स्वयं कोई सेवा-अनुबंध नहीं है। कार्य के निबंधनों पर दोनों पक्षों की लिखित सहमति के पश्चात् ही हम औपचारिक सेवा आरम्भ करते हैं।</span></p>
   <p><a href="../"><span data-lang-block="en">Home</span> <span data-lang-block="hi">मुख्य पृष्ठ</span></a> · <a href="../realty/">Realty</a> · <a href="../wellness/">Wellness</a> · <a href="../udyam/">Udyam</a> · <a href="../privacy/"><span data-lang-block="en">Privacy</span> <span data-lang-block="hi">गोपनीयता</span></a></p>
-  <p class="upd"><span data-lang-block="en">Last updated: </span> <span data-lang-block="hi">अंतिम अद्यतन: </span><span class="num">10/12/2026</span></p>
+  <p class="upd"><span data-lang-block="en">Last updated: </span> <span data-lang-block="hi">अंतिम अद्यतन: </span><span class="num">23/12/2026</span></p>
 </footer>
 <script>
 (function(){
@@ -600,28 +620,9 @@
 </script>
 <script>
 (function(){
-  document.querySelectorAll('.enq').forEach(function(b){
-    var L=b.dataset.labels.split('|');
-    function msg(){
-      var q=function(c){var e=b.querySelector(c);return e?e.value.trim():''};
-      var t=b.dataset.head+'\n'+L[0]+': '+q('.e-subj');
-      if(q('.e-name'))t+='\n'+L[1]+': '+q('.e-name');
-      if(q('.e-place'))t+='\n'+L[2]+': '+q('.e-place');
-      if(q('.e-desc'))t+='\n'+L[3]+': '+q('.e-desc');
-      return t;
-    }
-    b.querySelector('.e-wa').addEventListener('click',function(){window.open('https://wa.me/919665612595?text='+encodeURIComponent(msg()),'_blank','noopener')});
-    b.querySelector('.e-em').addEventListener('click',function(){location.href='mailto:realty@rudraventures.in?subject='+encodeURIComponent(b.dataset.head)+'&body='+encodeURIComponent(msg())});
-  });
-})();
-</script>
-<script>
-/* final (01/12/2026): section links open the matching section in the language now shown,
-   and open any collapsed group that holds it; open/close all; print shows everything */
-(function(){
   var root=document.documentElement;
   function reveal(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
-  function go(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+  function go(){var h;try{h=decodeURIComponent(location.hash.slice(1))}catch(e){return}if(!h)return;
     var base=h.replace(/-hi$/,''),id=root.getAttribute('data-view')==='hi'?base+'-hi':base;
     var el=document.getElementById(id)||document.getElementById(h);if(!el)return;
     reveal(el);el.scrollIntoView();}
@@ -642,33 +643,36 @@
 })();
 </script>
 <script>
-/* P0 (10/12/2026): required choices and fields are checked before WhatsApp or email opens;
-   the message can be seen and copied first. Nothing is stored or sent by this website. */
 (function(){
-  var T={en:{need:'Please fill in: ',copied:'Copied.',copyfail:'Select the text above and copy it.'},
-         hi:{need:'कृपया ये भरें: ',copied:'copy हो गया।',copyfail:'ऊपर का पाठ चुनकर copy करें।'}};
+  var T={en:{need:'Please choose: ',copied:'Copied.',fail:'Could not copy. Select the message above and copy it.'},
+         hi:{need:'कृपया ये चुनें: ',copied:'copy हो गया।',fail:'copy नहीं हो सका। ऊपर का सन्देश चुनकर copy करें।'}};
   document.querySelectorAll('.enq').forEach(function(b){
-    var sec=b.closest('[data-lang-block]'),lg=(sec&&sec.getAttribute('data-lang-block'))==='hi'?'hi':'en',t=T[lg];
-    var L=b.dataset.labels.split('|'),order=['.e-subj'];
-    if(b.querySelector('.e-mode'))order.push('.e-mode');
-    order=order.concat(['.e-name','.e-place','.e-desc']);
-    var req=order.slice(0,order.length-1),err=b.querySelector('.enq-err'),pv=b.querySelector('.enq-pv');
-    function val(c){var e=b.querySelector(c);return e?e.value.trim():''}
-    function text(){var s=b.dataset.head;order.forEach(function(c,i){if(val(c))s+='\n'+L[i]+': '+val(c)});return s}
-    function check(){var miss=[],first=null;
-      req.forEach(function(c,i){var e=b.querySelector(c),bad=!val(c);if(e)e.setAttribute('aria-invalid',bad?'true':'false');
-        if(bad){miss.push(L[i]);if(!first)first=e;}});
-      err.textContent=miss.length?t.need+miss.join(', '):'';
-      if(first)first.focus();return !miss.length}
-    b.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim()){e.target.setAttribute('aria-invalid','false')}},true);
-    b.addEventListener('click',function(e){
-      var btn=e.target.closest('button');if(!btn||!b.contains(btn))return;
-      if(btn.classList.contains('e-wa')||btn.classList.contains('e-em')){if(!check()){e.preventDefault();e.stopImmediatePropagation();}return;}
-      if(btn.classList.contains('e-pv')){if(!check())return;pv.textContent=text();pv.hidden=false;
-        var done=function(){err.textContent=''};
-        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(pv.textContent).then(function(){btn.dataset.ok='1';btn.textContent=t.copied;setTimeout(function(){btn.textContent=btn.dataset.label},2000)},function(){err.textContent=t.copyfail})}
-        else{err.textContent=t.copyfail}}
-    },true);
+    var sec=b.closest('[data-lang-block]'),t=T[(sec&&sec.getAttribute('data-lang-block'))==='hi'?'hi':'en'];
+    var L=b.dataset.labels.split('|'),mode=b.querySelector('.e-mode'),modeL=mode&&mode.closest('label');
+    var F=mode?['.e-subj','.e-mode','.e-name','.e-place','.e-desc']:['.e-subj','.e-name','.e-place','.e-desc'];
+    var err=b.querySelector('.enq-err'),pv=b.querySelector('.enq-pv'),cp=b.querySelector('.enq-cp'),st=b.querySelector('.enq-st'),seq=0;
+    function el(c){return b.querySelector(c)}
+    function collab(){var s=el('.e-subj'),o=s&&s.options[s.selectedIndex];return !!(o&&o.getAttribute('data-k')==='collab')}
+    function val(c){var e=el(c);if(!e)return '';var l=e.closest('label');return l&&l.hidden?'':e.value.trim()}
+    function sync(){if(!mode)return;var c=collab();modeL.hidden=c;mode.required=!c;mode.setAttribute('aria-required',c?'false':'true');
+      if(c){mode.selectedIndex=0;mode.removeAttribute('aria-invalid')}}
+    function req(){var r=[['.e-subj',L[0]]];if(mode&&!collab())r.push(['.e-mode',L[1]]);return r}
+    function missing(markAll){var m=[],first=null;req().forEach(function(x){var e=el(x[0]),bad=!e.value;
+        if(markAll||e.getAttribute('aria-invalid')==='true')e.setAttribute('aria-invalid',bad?'true':'false');
+        if(bad){m.push(x[1]);if(!first)first=e}});return {m:m,first:first}}
+    function check(){var r=missing(true);err.textContent=r.m.length?t.need+r.m.join(', '):'';if(r.first)r.first.focus();return !r.m.length}
+    function build(){var s=b.dataset.head;F.forEach(function(c,i){var x=val(c);if(x)s+='\n'+L[i]+': '+x});return s}
+    function hide(){seq++;pv.hidden=true;pv.textContent='';cp.hidden=true;st.textContent=''}
+    function refresh(){sync();hide();if(err.textContent){var r=missing(false);err.textContent=r.m.length?t.need+r.m.join(', '):''}}
+    function current(){if(!pv.hidden&&pv.textContent!==build())hide()}
+    b.addEventListener('input',refresh);b.addEventListener('change',refresh);
+    el('.e-pv').addEventListener('click',function(){hide();if(!check())return;pv.textContent=build();pv.hidden=false;cp.hidden=false});
+    cp.addEventListener('click',function(){var n=++seq,txt=pv.textContent;st.textContent='';
+      function no(){if(n===seq)st.textContent=t.fail}
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(function(){if(n===seq&&pv.textContent===txt)st.textContent=t.copied},no)}else{no()}});
+    el('.e-wa').addEventListener('click',function(){current();if(!check())return;window.open('https://wa.me/919665612595?text='+encodeURIComponent(build()),'_blank','noopener')});
+    el('.e-em').addEventListener('click',function(){current();if(!check())return;location.href='mailto:'+b.dataset.mail+'?subject='+encodeURIComponent(b.dataset.head)+'&body='+encodeURIComponent(build().replace(/\n/g,'\r\n'))});
+    sync();
   });
 })();
 </script>
